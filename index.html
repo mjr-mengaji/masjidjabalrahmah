@@ -144,22 +144,32 @@
             </div>
         </section>
 
-        <section id="kajian" class="py-16 md:py-20">
+        <section id="kajian" class="py-14 md:py-18">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
                     <div>
                         <span data-txt="kajian_badge" class="inline-block px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-xs font-semibold mb-3"></span>
                         <h2 data-txt="kajian_title" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight"></h2>
-                        <p data-txt="kajian_desc" class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2 max-w-xl"></p>
+                        <p data-txt="kajian_desc" class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-1.5 max-w-xl"></p>
                     </div>
-                    <div class="flex flex-wrap gap-2" id="kajian-filters">
+                    <button id="btn-toggle-kajian" onclick="toggleAllKajian()" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-500 transition-all w-fit">
+                        Lihat Semua Jadwal
+                    </button>
+                </div>
+
+                <!-- Grid kajian hari ini (tampil default + countdown) -->
+                <div id="kajian-today-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+                <!-- Grid semua kajian (tersembunyi sampai tombol diklik) -->
+                <div id="kajian-all-wrap" class="hidden mt-10 pt-8 border-t border-slate-200/80 dark:border-slate-800">
+                    <div class="flex flex-wrap gap-2 mb-6" id="kajian-filters">
                         <button data-filter="Semua" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-900 dark:bg-brand-600 text-white transition-all duration-200">Semua</button>
                         <button data-filter="Rutin" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-300 transition-all duration-200">Rutin</button>
                         <button data-filter="Tematik" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-300 transition-all duration-200">Tematik</button>
                         <button data-filter="Tahsin" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-300 transition-all duration-200">Tahsin</button>
                     </div>
+                    <div id="kajian-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
                 </div>
-                <div id="kajian-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
             </div>
         </section>
 
@@ -200,7 +210,7 @@
                             <div class="bg-white text-slate-900 rounded-3xl p-6 shadow-xl w-full max-w-xs text-center transition-transform duration-300 hover:-translate-y-1">
                                 <span data-txt="qris_box_title" class="text-[11px] font-bold uppercase tracking-wider text-slate-400"></span>
                                 <div class="aspect-square mt-4 mb-4 rounded-2xl bg-slate-50 border border-slate-100 p-3 flex items-center justify-center overflow-hidden">
-                                    <img id="qris-img" src="" alt="QRIS" class="w-full h-full object-contain">
+                                    <img id="qris-img" src="" alt="QRIS" onerror="this.onerror=null;this.src=DEFAULT_QRIS_SVG;" class="w-full h-full object-contain">
                                 </div>
                                 <p id="qris-label" class="text-sm font-bold text-slate-900"></p>
                                 <button onclick="openQrisModal()" data-txt="qris_btn" class="mt-3 w-full py-2.5 rounded-xl bg-surface border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-900 hover:text-white transition-all duration-200"></button>
@@ -289,7 +299,7 @@
             <button onclick="closeQrisModal()" aria-label="Tutup QRIS" class="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
             <span data-txt="qris_box_title" class="text-xs font-bold uppercase tracking-wider text-slate-400"></span>
             <h3 id="qris-modal-title" class="text-lg font-bold text-slate-900 dark:text-white mt-1 mb-4"></h3>
-            <div class="aspect-square bg-white rounded-2xl border border-slate-100 p-4 flex items-center justify-center mb-5"><img id="qris-modal-img" src="" alt="QRIS Diperbesar" class="w-full h-full object-contain"></div>
+            <div class="aspect-square bg-white rounded-2xl border border-slate-100 p-4 flex items-center justify-center mb-5"><img id="qris-modal-img" src="" alt="QRIS Diperbesar" onerror="this.onerror=null;this.src=DEFAULT_QRIS_SVG;" class="w-full h-full object-contain"></div>
             <p class="text-xs text-slate-500 dark:text-slate-400">Dapat di-scan menggunakan semua aplikasi e-Wallet & Mobile Banking.</p>
         </div>
     </div>
@@ -320,7 +330,7 @@
     "email": "mjrbatam@gmail.com",
     "logo_url": "logo.jpg",
     "banner_url": "",
-    "qris_url": "qris rev.jpg",
+    "qris_url": "qris.jpg",
     "texts": {
         "nav_beranda": "Beranda",
         "nav_jadwal": "Jadwal Sholat",
@@ -339,8 +349,8 @@
         "sholat_title": "Jadwal Sholat Hari Ini",
         "sholat_next_label": "Selanjutnya",
         "kajian_badge": "#Kajian",
-        "kajian_title": "Agenda & Jadwal Kajian",
-        "kajian_desc": "Ikuti majelis ilmu bersama para asatidzah untuk menambah pemahaman agama dan mempererat ukhuwah.",
+        "kajian_title": "Kajian Hari Ini",
+        "kajian_desc": "Hitung mundur kajian yang insyaAllah dilaksanakan hari ini di Masjid Jabal Rahmah.",
         "kajian_btn": "Lihat Detail",
         "kajian_empty": "Belum ada jadwal kajian di kategori ini.",
         "infaq_badge": "#Infaq & Pembangunan",
@@ -632,6 +642,62 @@
                 return '<div class="rounded-2xl p-4 text-center transition-all duration-300 border hover:-translate-y-1 ' + (isNext ? 'bg-slate-900 dark:bg-brand-600 text-white border-slate-900 shadow-md prayer-active-pulse' : 'bg-surface dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 border-slate-200/70 dark:border-slate-700') + '"><div class="flex items-center justify-center gap-1.5 mb-1"><span class="text-xs font-semibold ' + (isNext ? 'text-brand-400 dark:text-brand-100' : 'text-slate-500 dark:text-slate-400') + '">' + p.nama + '</span></div><p class="text-xl sm:text-2xl font-bold tracking-tight tabular-nums">' + p.jam + '</p><p class="text-[10px] font-medium mt-1 ' + (isNext ? 'text-slate-300' : 'text-transparent') + '">' + (isNext ? nextLabel : '-') + '</p></div>';
             }).join('');
         }
+        let showAllKajian = false;
+        function toggleAllKajian() {
+            showAllKajian = !showAllKajian;
+            document.getElementById('kajian-all-wrap').classList.toggle('hidden', !showAllKajian);
+            document.getElementById('btn-toggle-kajian').textContent = showAllKajian ? 'Sembunyikan Jadwal Lengkap' : 'Lihat Semua Jadwal';
+        }
+        function getTodayDayName() {
+            return ['ahad', 'senin', 'selasa', 'rabu', 'kamis', 'jumat', 'sabtu'][new Date().getDay()];
+        }
+        function getPrayerTimeMinutes(keyword) {
+            const kw = keyword.toLowerCase();
+            const map = { subuh: 'Subuh', shubuh: 'Subuh', dzuhur: 'Dzuhur', jumat: 'Dzuhur', "jum'at": 'Dzuhur', ashar: 'Ashar', maghrib: 'Maghrib', isya: 'Isya' };
+            for (const [k, name] of Object.entries(map)) {
+                if (kw.includes(k)) {
+                    const p = SITE_CONFIG.jadwal_sholat.find(x => x.nama.toLowerCase() === name.toLowerCase());
+                    if (p) {
+                        const [h, m] = p.jam.split(':').map(Number);
+                        return (h * 60 + m) + (kw.includes('dhuha') ? 0 : 15);
+                    }
+                }
+            }
+            return null;
+        }
+        function formatCountdown(targetMinutes) {
+            const now = new Date();
+            const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+            const diffSec = (targetMinutes * 60) - nowSec;
+            if (diffSec <= -5400) return { label: 'Selesai', active: false, done: true };
+            if (diffSec <= 0) return { label: 'Sedang Berlangsung', active: true, done: false };
+            const h = Math.floor(diffSec / 3600);
+            const m = Math.floor((diffSec % 3600) / 60);
+            const s = diffSec % 60;
+            const pad = n => String(n).padStart(2, '0');
+            return { label: 'Mulai dalam ' + pad(h) + ':' + pad(m) + ':' + pad(s), active: false, done: false };
+        }
+        function renderTodayKajian() {
+            const container = document.getElementById('kajian-today-grid');
+            if (!container) return;
+            const today = getTodayDayName();
+            const todayList = SITE_CONFIG.daftar_kajian.filter(item => {
+                const w = (item.waktu || '').toLowerCase();
+                if (today === 'jumat') return w.includes('jumat') || w.includes("jum'at");
+                return w.includes(today);
+            });
+            if (!todayList.length) {
+                container.innerHTML = '<div class="col-span-full bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-8 text-center text-sm text-slate-500">Tidak ada jadwal kajian khusus untuk hari ini. Klik <strong>Lihat Semua Jadwal</strong> untuk melihat agenda pekanan.</div>';
+                return;
+            }
+            const btnTxt = (SITE_CONFIG.texts && SITE_CONFIG.texts.kajian_btn) || 'Lihat Detail';
+            container.innerHTML = todayList.map(item => {
+                const targetMin = getPrayerTimeMinutes(item.waktu || '');
+                const cd = targetMin !== null ? formatCountdown(targetMin) : { label: 'Sesuai Jadwal', active: false, done: false };
+                const badgeCls = cd.active ? 'bg-emerald-500 text-white animate-pulse' : cd.done ? 'bg-slate-200 dark:bg-slate-800 text-slate-500' : 'bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300';
+                return '<article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 flex flex-col justify-between shadow-sm hover:border-brand-500/40 transition-all"><div><div class="flex items-center justify-between gap-2 mb-3"><span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">#' + item.kategori + '</span><span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tabular-nums ' + badgeCls + '">' + cd.label + '</span></div><h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug mb-1.5">' + item.judul + '</h3><p class="text-sm font-medium text-slate-600 dark:text-slate-300 mb-3">' + item.pemateri + '</p><p class="text-xs text-slate-500 dark:text-slate-400 mb-5">' + item.waktu + '</p></div><button onclick="openKajianModal(' + item.id + ')" class="w-full py-2.5 px-4 rounded-xl bg-surface dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-900 dark:hover:bg-brand-600 hover:text-white transition-all">' + btnTxt + '</button></article>';
+            }).join('');
+        }
         let currentInfaqSlide = 0, infaqSlideTimer;
         function renderInfaqSlide(index) {
             const list = SITE_CONFIG.program_donasi, contentEl = document.getElementById('infaq-slide-content'), dotsEl = document.getElementById('infaq-dots');
@@ -692,7 +758,7 @@
             const toast = document.getElementById('toast'); toast.classList.remove('opacity-0', 'translate-y-4'); toast.classList.add('opacity-100', 'translate-y-0');
             clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.classList.remove('opacity-100', 'translate-y-0'); toast.classList.add('opacity-0', 'translate-y-4'); }, 2500);
         }
-        applyConfig(); updateClockAndPrayers(); initInfaqSlider(); renderKajian('Semua'); renderDonasi(); renderDokumentasi(); observeReveals(); setInterval(updateClockAndPrayers, 30000);
+        applyConfig(); updateClockAndPrayers(); initInfaqSlider(); renderTodayKajian(); renderKajian('Semua'); renderDonasi(); renderDokumentasi(); observeReveals(); setInterval(updateClockAndPrayers, 30000); setInterval(renderTodayKajian, 1000);
     </script>
 </body>
 </html>
