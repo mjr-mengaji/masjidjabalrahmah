@@ -47,6 +47,28 @@
         .modal-backdrop.is-open { opacity: 1; }
         .modal-panel { transform: scale(0.95) translateY(10px); opacity: 0; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease; }
         .modal-backdrop.is-open .modal-panel { transform: scale(1) translateY(0); opacity: 1; }
+        /* --- ANIMASI LANGIT HERO DINAMIS --- */
+        .hero-sky-card { transition: background 1.2s ease; }
+        .hero-sky-card.pagi { background: linear-gradient(125deg, #064e3b 0%, #0d9488 55%, #f59e0b 120%); }
+        .hero-sky-card.siang { background: linear-gradient(125deg, #065f46 0%, #0f766e 45%, #0284c7 110%); }
+        .hero-sky-card.sore { background: linear-gradient(125deg, #062820 0%, #115e59 42%, #c2410c 85%, #f59e0b 115%); }
+        .hero-sky-card.malam { background: linear-gradient(125deg, #043227 0%, #03191b 55%, #030912 100%); }
+        .sky-layer { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+        .sky-dome { position: absolute; right: 14%; bottom: -35px; width: 240px; height: 220px; background: rgba(0,0,0,0.22); border-radius: 50% 50% 0 0 / 70% 70% 0 0; transition: background 1.2s ease; }
+        .hero-sky-card.sore .sky-dome { background: rgba(15,10,8,0.45); }
+        .sky-sun { position: absolute; width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle, #fef08a 0%, #f59e0b 65%, rgba(245,158,11,0) 100%); box-shadow: 0 0 80px 25px rgba(251,191,36,0.45); opacity: 0; transition: all 1.2s cubic-bezier(0.22,1,0.36,1); }
+        .hero-sky-card.pagi .sky-sun { opacity: 1; right: 12%; top: 38%; transform: scale(0.95); }
+        .hero-sky-card.siang .sky-sun { opacity: 1; right: 14%; top: 12%; transform: scale(1.1); animation: skyPulse 4s ease-in-out infinite alternate; }
+        .hero-sky-card.sore .sky-sun { opacity: 1; right: 19%; top: 58%; transform: scale(1.15); background: radial-gradient(circle, #fed7aa 0%, #ea580c 60%, rgba(234,88,12,0) 100%); box-shadow: 0 0 90px 30px rgba(234,88,12,0.55); }
+        @keyframes skyPulse { from { box-shadow: 0 0 70px 20px rgba(251,191,36,0.4); } to { box-shadow: 0 0 100px 35px rgba(253,224,71,0.55); } }
+        .sky-moon { position: absolute; right: 15%; top: 16%; width: 78px; height: 78px; border-radius: 50%; box-shadow: -18px 10px 0 0 #e2e8f0; filter: drop-shadow(0 0 18px rgba(226,232,240,0.55)); opacity: 0; transform: translateY(20px) rotate(-15deg); transition: all 1.2s ease; }
+        .hero-sky-card.malam .sky-moon { opacity: 1; transform: translateY(0) rotate(-15deg); }
+        .sky-star { position: absolute; background: #fff; border-radius: 50%; opacity: 0; transition: opacity 1s ease; }
+        .hero-sky-card.malam .sky-star { animation: skyTwinkle 3s ease-in-out infinite alternate; }
+        @keyframes skyTwinkle { 0% { opacity: 0.2; transform: scale(0.8); } 100% { opacity: 0.95; transform: scale(1.2); } }
+        .sky-cloud { position: absolute; background: rgba(255,255,255,0.14); border-radius: 999px; filter: blur(2px); opacity: 0; transition: opacity 1s ease; }
+        .hero-sky-card.pagi .sky-cloud, .hero-sky-card.siang .sky-cloud, .hero-sky-card.sore .sky-cloud { opacity: 1; animation: skyDrift 18s ease-in-out infinite alternate; }
+        @keyframes skyDrift { from { transform: translateX(0); } to { transform: translateX(-35px); } }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
             .reveal, .hero-animate { opacity: 1 !important; transform: none !important; }
@@ -103,9 +125,16 @@
     <main>
         <section id="beranda" class="pt-6 pb-8 md:pt-10 md:pb-12">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="relative rounded-[2rem] overflow-hidden bg-slate-900 border border-slate-200/60 dark:border-slate-800 shadow-sm min-h-[360px] sm:min-h-[440px] flex items-end">
-                    <img id="hero-banner-img" src="" alt="Banner" class="absolute inset-0 w-full h-full object-cover opacity-80 ken-burns">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-transparent"></div>
+                <div id="heroCard" class="hero-sky-card malam relative rounded-[2rem] overflow-hidden border border-slate-200/60 dark:border-slate-800 shadow-sm min-h-[360px] sm:min-h-[440px] flex items-end">
+                    <img id="hero-banner-img" src="" alt="Banner" class="absolute inset-0 w-full h-full object-cover opacity-80 ken-burns hidden">
+                    <div id="skyLayer" class="sky-layer">
+                        <div class="sky-sun"></div>
+                        <div class="sky-moon"></div>
+                        <div class="sky-cloud" style="width:160px;height:36px;right:8%;top:28%;"></div>
+                        <div class="sky-cloud" style="width:110px;height:26px;right:24%;top:42%;animation-delay:-6s;"></div>
+                        <div class="sky-dome"></div>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/25 to-transparent z-[2] pointer-events-none"></div>
                     <svg class="float-ornament absolute top-6 right-6 sm:top-10 sm:right-10 w-24 h-24 sm:w-36 sm:h-36 text-brand-400/20 pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
                         <rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)"/><rect x="20" y="20" width="60" height="60"/><circle cx="50" cy="50" r="14"/>
                     </svg>
@@ -347,6 +376,7 @@
     "logo_url": "logo.jpg",
     "banner_url": "",
     "qris_url": "qris rev.jpg",
+    "hero_sky_mode": "auto",
     "countdown_enabled": true,
     "kajian_terdekat": {
         "judul": "Kajian Rutin: Kitab Aqidah Thahawiyah",
@@ -667,7 +697,16 @@
                 document.getElementById('header-logo-container').innerHTML = logoImg;
                 document.getElementById('footer-logo-container').innerHTML = logoImg;
             }
-            document.getElementById('hero-banner-img').src = SITE_CONFIG.banner_url || DEFAULT_BANNER_SVG;
+            const bannerImg = document.getElementById('hero-banner-img');
+            const skyLayerEl = document.getElementById('skyLayer');
+            if (SITE_CONFIG.banner_url) {
+                bannerImg.src = SITE_CONFIG.banner_url;
+                bannerImg.classList.remove('hidden');
+                if (skyLayerEl) skyLayerEl.classList.add('hidden');
+            } else {
+                bannerImg.classList.add('hidden');
+                if (skyLayerEl) skyLayerEl.classList.remove('hidden');
+            }
             const qrisSrc = SITE_CONFIG.qris_url || DEFAULT_QRIS_SVG;
             document.getElementById('qris-img').src = qrisSrc;
             document.getElementById('qris-modal-img').src = qrisSrc;
@@ -849,6 +888,38 @@
             const toast = document.getElementById('toast'); toast.classList.remove('opacity-0', 'translate-y-4'); toast.classList.add('opacity-100', 'translate-y-0');
             clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.classList.remove('opacity-100', 'translate-y-0'); toast.classList.add('opacity-0', 'translate-y-4'); }, 2500);
         }
+        function initHeroSky() {
+            const heroCard = document.getElementById('heroCard');
+            const skyLayer = document.getElementById('skyLayer');
+            if (!heroCard || !skyLayer) return;
+            for (let i = 0; i < 24; i++) {
+                const star = document.createElement('div');
+                star.className = 'sky-star';
+                const size = Math.random() * 2.5 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.right = (Math.random() * 48) + '%';
+                star.style.top = (Math.random() * 65) + '%';
+                star.style.animationDelay = (Math.random() * 3) + 's';
+                skyLayer.appendChild(star);
+            }
+            const detectMode = () => {
+                const h = new Date().getHours();
+                if (h >= 5 && h < 11) return 'pagi';
+                if (h >= 11 && h < 15) return 'siang';
+                if (h >= 15 && h < 18) return 'sore';
+                return 'malam';
+            };
+            const applyMode = () => {
+                const setting = SITE_CONFIG.hero_sky_mode || 'auto';
+                const mode = setting === 'auto' ? detectMode() : setting;
+                heroCard.classList.remove('pagi', 'siang', 'sore', 'malam');
+                heroCard.classList.add(mode);
+            };
+            applyMode();
+            setInterval(applyMode, 600000);
+        }
+        initHeroSky();
         applyConfig(); updateClockAndPrayers(); initHaditsSlider(); initInfaqSlider(); renderKajian('Semua'); renderDonasi(); renderDokumentasi(); observeReveals(); setInterval(updateClockAndPrayers, 1000);
     </script>
 </body>
