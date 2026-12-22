@@ -42,6 +42,7 @@
         .prayer-active-pulse { animation: activePulse 2.8s ease-in-out infinite; }
         .fade-in { animation: fadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .hadits-fade { transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out; }
         .modal-backdrop { background-color: rgba(15, 23, 42, 0.6); backdrop-filter: blur(5px); opacity: 0; transition: opacity 0.25s ease; }
         .modal-backdrop.is-open { opacity: 1; }
         .modal-panel { transform: scale(0.95) translateY(10px); opacity: 0; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease; }
@@ -140,36 +141,51 @@
                         </div>
                     </div>
                     <div id="prayer-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4"></div>
+
+                    <div id="countdown-banner" class="hidden mt-5 rounded-2xl bg-gradient-to-r from-slate-900 to-brand-900 dark:from-slate-800 dark:to-brand-900/80 text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-slate-800">
+                        <div>
+                            <span id="countdown-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-brand-500/25 text-brand-300 text-[11px] font-semibold uppercase tracking-wide mb-1">Menuju Shalat</span>
+                            <p id="countdown-title" class="text-sm sm:text-base font-bold text-white leading-snug"></p>
+                            <p id="countdown-subtitle" class="text-xs text-slate-300 mt-0.5"></p>
+                        </div>
+                        <div class="shrink-0 text-left sm:text-right">
+                            <p class="text-[10px] uppercase tracking-wider text-slate-300 font-semibold">Sisa Waktu</p>
+                            <p id="countdown-timer" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-300 tabular-nums">--:--:--</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="kajian" class="py-14 md:py-18">
+        <section id="hadits-section" class="py-3 md:py-5 hidden">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div id="hadits-card" class="reveal bg-gradient-to-br from-brand-50 via-white to-slate-50 dark:from-slate-900 dark:via-slate-900 dark:to-brand-900/20 rounded-3xl border border-brand-200/60 dark:border-slate-800 p-6 sm:p-8 text-center shadow-sm relative overflow-hidden">
+                    <span class="inline-block px-3 py-1 rounded-full bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-[11px] font-bold uppercase tracking-wider mb-4">Pengingat &amp; Hadits</span>
+                    <div class="min-h-[88px] flex flex-col items-center justify-center">
+                        <p id="hadits-text" class="hadits-fade text-base sm:text-lg md:text-xl font-semibold text-slate-800 dark:text-slate-100 leading-relaxed max-w-3xl mx-auto"></p>
+                        <p id="hadits-source" class="hadits-fade text-xs sm:text-sm font-bold text-brand-700 dark:text-brand-400 mt-3"></p>
+                    </div>
+                    <div id="hadits-dots" class="flex items-center justify-center gap-2 mt-5"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kajian" class="py-16 md:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
                     <div>
                         <span data-txt="kajian_badge" class="inline-block px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-xs font-semibold mb-3"></span>
                         <h2 data-txt="kajian_title" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight"></h2>
-                        <p data-txt="kajian_desc" class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-1.5 max-w-xl"></p>
+                        <p data-txt="kajian_desc" class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2 max-w-xl"></p>
                     </div>
-                    <button id="btn-toggle-kajian" onclick="toggleAllKajian()" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-500 transition-all w-fit">
-                        Lihat Semua Jadwal
-                    </button>
-                </div>
-
-                <!-- Grid kajian hari ini (tampil default + countdown) -->
-                <div id="kajian-today-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-
-                <!-- Grid semua kajian (tersembunyi sampai tombol diklik) -->
-                <div id="kajian-all-wrap" class="hidden mt-10 pt-8 border-t border-slate-200/80 dark:border-slate-800">
-                    <div class="flex flex-wrap gap-2 mb-6" id="kajian-filters">
+                    <div class="flex flex-wrap gap-2" id="kajian-filters">
                         <button data-filter="Semua" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-900 dark:bg-brand-600 text-white transition-all duration-200">Semua</button>
                         <button data-filter="Rutin" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-300 transition-all duration-200">Rutin</button>
                         <button data-filter="Tematik" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-300 transition-all duration-200">Tematik</button>
                         <button data-filter="Tahsin" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-300 transition-all duration-200">Tahsin</button>
                     </div>
-                    <div id="kajian-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
                 </div>
+                <div id="kajian-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
             </div>
         </section>
 
@@ -210,7 +226,7 @@
                             <div class="bg-white text-slate-900 rounded-3xl p-6 shadow-xl w-full max-w-xs text-center transition-transform duration-300 hover:-translate-y-1">
                                 <span data-txt="qris_box_title" class="text-[11px] font-bold uppercase tracking-wider text-slate-400"></span>
                                 <div class="aspect-square mt-4 mb-4 rounded-2xl bg-slate-50 border border-slate-100 p-3 flex items-center justify-center overflow-hidden">
-                                    <img id="qris-img" src="" alt="QRIS" onerror="this.onerror=null;this.src=DEFAULT_QRIS_SVG;" class="w-full h-full object-contain">
+                                    <img id="qris-img" src="" alt="QRIS" class="w-full h-full object-contain">
                                 </div>
                                 <p id="qris-label" class="text-sm font-bold text-slate-900"></p>
                                 <button onclick="openQrisModal()" data-txt="qris_btn" class="mt-3 w-full py-2.5 rounded-xl bg-surface border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-900 hover:text-white transition-all duration-200"></button>
@@ -299,7 +315,7 @@
             <button onclick="closeQrisModal()" aria-label="Tutup QRIS" class="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
             <span data-txt="qris_box_title" class="text-xs font-bold uppercase tracking-wider text-slate-400"></span>
             <h3 id="qris-modal-title" class="text-lg font-bold text-slate-900 dark:text-white mt-1 mb-4"></h3>
-            <div class="aspect-square bg-white rounded-2xl border border-slate-100 p-4 flex items-center justify-center mb-5"><img id="qris-modal-img" src="" alt="QRIS Diperbesar" onerror="this.onerror=null;this.src=DEFAULT_QRIS_SVG;" class="w-full h-full object-contain"></div>
+            <div class="aspect-square bg-white rounded-2xl border border-slate-100 p-4 flex items-center justify-center mb-5"><img id="qris-modal-img" src="" alt="QRIS Diperbesar" class="w-full h-full object-contain"></div>
             <p class="text-xs text-slate-500 dark:text-slate-400">Dapat di-scan menggunakan semua aplikasi e-Wallet & Mobile Banking.</p>
         </div>
     </div>
@@ -331,6 +347,41 @@
     "logo_url": "logo.jpg",
     "banner_url": "",
     "qris_url": "qris rev.jpg",
+    "countdown_enabled": true,
+    "kajian_terdekat": {
+        "judul": "Kajian Rutin: Kitab Aqidah Thahawiyah",
+        "tema": "Bersama Al-Ustadz Rahmat Nur Hidayat",
+        "tanggal": "2026-12-23",
+        "jam": "18:30"
+    },
+    "hadits_enabled": true,
+    "hadits_durasi": 6,
+    "daftar_hadits": [
+        {
+            "teks": "Sebaik-baik kalian adalah yang belajar Al-Qur’an dan mengajarkannya.",
+            "sumber": "HR. Al-Bukhari"
+        },
+        {
+            "teks": "Barang siapa yang menempuh jalan untuk mencari ilmu, maka Allah akan memudahkan baginya jalan menuju surga.",
+            "sumber": "HR. Muslim"
+        },
+        {
+            "teks": "Barang siapa yang Allah kehendaki kebaikan padanya, niscaya Allah akan memahamkannya dalam perkara agama.",
+            "sumber": "HR. Al-Bukhari & Muslim"
+        },
+        {
+            "teks": "Sesungguhnya Allah tidak melihat kepada rupa dan harta kalian, tetapi Allah melihat kepada hati dan amalan kalian.",
+            "sumber": "HR. Muslim"
+        },
+        {
+            "teks": "Sedekah tidaklah mengurangi harta sedikit pun.",
+            "sumber": "HR. Muslim"
+        },
+        {
+            "teks": "Senyummu di hadapan saudaramu adalah sedekah.",
+            "sumber": "HR. At-Tirmidzi"
+        }
+    ],
     "texts": {
         "nav_beranda": "Beranda",
         "nav_jadwal": "Jadwal Sholat",
@@ -349,8 +400,8 @@
         "sholat_title": "Jadwal Sholat Hari Ini",
         "sholat_next_label": "Selanjutnya",
         "kajian_badge": "#Kajian",
-        "kajian_title": "Kajian Hari Ini",
-        "kajian_desc": "Hitung mundur kajian yang insyaAllah dilaksanakan hari ini di Masjid Jabal Rahmah.",
+        "kajian_title": "Agenda & Jadwal Kajian",
+        "kajian_desc": "Ikuti majelis ilmu bersama para asatidzah untuk menambah pemahaman agama dan mempererat ukhuwah.",
         "kajian_btn": "Lihat Detail",
         "kajian_empty": "Belum ada jadwal kajian di kategori ini.",
         "infaq_badge": "#Infaq & Pembangunan",
@@ -629,11 +680,62 @@
             document.getElementById('social-yt').href = SITE_CONFIG.sosial.youtube;
             document.getElementById('social-wa').href = SITE_CONFIG.sosial.whatsapp;
         }
+        function pad2(n) { return String(Math.max(0, Math.floor(n))).padStart(2, '0'); }
+        function updateCountdownBanner(now) {
+            const banner = document.getElementById('countdown-banner');
+            if (!banner) return;
+            if (SITE_CONFIG.countdown_enabled === false) { banner.classList.add('hidden'); return; }
+            const badgeEl = document.getElementById('countdown-badge');
+            const titleEl = document.getElementById('countdown-title');
+            const subEl = document.getElementById('countdown-subtitle');
+            const timerEl = document.getElementById('countdown-timer');
+            const list = SITE_CONFIG.jadwal_sholat || [];
+            let nextPrayer = null;
+            for (const p of list) {
+                if (!p.jam) continue;
+                const [h, m] = p.jam.split(':').map(Number);
+                const t = new Date(now);
+                t.setHours(h, m, 0, 0);
+                if (t > now) { nextPrayer = { nama: p.nama, jam: p.jam, target: t }; break; }
+            }
+            if (nextPrayer) {
+                const diff = nextPrayer.target - now;
+                const hrs = Math.floor(diff / 3600000);
+                const mins = Math.floor((diff % 3600000) / 60000);
+                const secs = Math.floor((diff % 60000) / 1000);
+                badgeEl.textContent = 'Menuju Waktu Shalat';
+                titleEl.textContent = 'Shalat ' + nextPrayer.nama + ' (' + nextPrayer.jam + ' WIB)';
+                subEl.textContent = 'Mari bersiap menunaikan shalat tepat waktu di masjid.';
+                timerEl.textContent = pad2(hrs) + ':' + pad2(mins) + ':' + pad2(secs);
+                banner.classList.remove('hidden');
+                return;
+            }
+            const k = SITE_CONFIG.kajian_terdekat || {};
+            if (k.tanggal && k.jam) {
+                const kTarget = new Date(k.tanggal + 'T' + k.jam + ':00');
+                const diff = kTarget - now;
+                badgeEl.textContent = 'Kajian Terdekat';
+                titleEl.textContent = k.judul || 'Kajian Masjid Jabal Rahmah';
+                subEl.textContent = (k.tema ? k.tema + ' • ' : '') + kTarget.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' pukul ' + k.jam + ' WIB';
+                if (diff > 0) {
+                    const days = Math.floor(diff / 86400000);
+                    const hrs = Math.floor((diff % 86400000) / 3600000);
+                    const mins = Math.floor((diff % 3600000) / 60000);
+                    const secs = Math.floor((diff % 60000) / 1000);
+                    timerEl.textContent = (days > 0 ? days + 'h ' : '') + pad2(hrs) + ':' + pad2(mins) + ':' + pad2(secs);
+                } else {
+                    timerEl.textContent = 'Sedang / Telah Berlangsung';
+                }
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
         function updateClockAndPrayers() {
             const nextLabel = (SITE_CONFIG.texts && SITE_CONFIG.texts.sholat_next_label) || 'Selanjutnya';
             const now = new Date();
             document.getElementById('current-date-label').textContent = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-            document.getElementById('live-clock').textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') + ' WIB';
+            document.getElementById('live-clock').textContent = pad2(now.getHours()) + ':' + pad2(now.getMinutes()) + ':' + pad2(now.getSeconds()) + ' WIB';
             const currentMinutes = now.getHours() * 60 + now.getMinutes();
             let nextIdx = SITE_CONFIG.jadwal_sholat.findIndex(p => { const [h, m] = p.jam.split(':').map(Number); return (h * 60 + m) > currentMinutes; });
             if (nextIdx === -1) nextIdx = 0;
@@ -641,62 +743,51 @@
                 const isNext = idx === nextIdx;
                 return '<div class="rounded-2xl p-4 text-center transition-all duration-300 border hover:-translate-y-1 ' + (isNext ? 'bg-slate-900 dark:bg-brand-600 text-white border-slate-900 shadow-md prayer-active-pulse' : 'bg-surface dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 border-slate-200/70 dark:border-slate-700') + '"><div class="flex items-center justify-center gap-1.5 mb-1"><span class="text-xs font-semibold ' + (isNext ? 'text-brand-400 dark:text-brand-100' : 'text-slate-500 dark:text-slate-400') + '">' + p.nama + '</span></div><p class="text-xl sm:text-2xl font-bold tracking-tight tabular-nums">' + p.jam + '</p><p class="text-[10px] font-medium mt-1 ' + (isNext ? 'text-slate-300' : 'text-transparent') + '">' + (isNext ? nextLabel : '-') + '</p></div>';
             }).join('');
+            updateCountdownBanner(now);
         }
-        let showAllKajian = false;
-        function toggleAllKajian() {
-            showAllKajian = !showAllKajian;
-            document.getElementById('kajian-all-wrap').classList.toggle('hidden', !showAllKajian);
-            document.getElementById('btn-toggle-kajian').textContent = showAllKajian ? 'Sembunyikan Jadwal Lengkap' : 'Lihat Semua Jadwal';
+        let currentHaditsIdx = 0, haditsTimer;
+        function renderHaditsSlide(index) {
+            const list = (SITE_CONFIG.daftar_hadits || []).filter(h => h && h.teks);
+            const sec = document.getElementById('hadits-section');
+            if (!sec || SITE_CONFIG.hadits_enabled === false || !list.length) { if (sec) sec.classList.add('hidden'); return; }
+            sec.classList.remove('hidden');
+            const textEl = document.getElementById('hadits-text');
+            const srcEl = document.getElementById('hadits-source');
+            const dotsEl = document.getElementById('hadits-dots');
+            const item = list[index % list.length];
+            textEl.style.opacity = '0'; textEl.style.transform = 'translateY(6px)';
+            srcEl.style.opacity = '0'; srcEl.style.transform = 'translateY(6px)';
+            setTimeout(() => {
+                textEl.textContent = '“' + item.teks + '”';
+                srcEl.textContent = item.sumber ? '— ' + item.sumber : '';
+                textEl.style.opacity = '1'; textEl.style.transform = 'translateY(0)';
+                srcEl.style.opacity = '1'; srcEl.style.transform = 'translateY(0)';
+            }, 250);
+            dotsEl.innerHTML = list.map((_, i) => '<button onclick="goToHaditsSlide(' + i + ')" aria-label="Hadits ' + (i + 1) + '" class="h-2 rounded-full transition-all duration-300 ' + (i === (index % list.length) ? 'w-6 bg-brand-600 dark:bg-brand-400' : 'w-2 bg-slate-300 dark:bg-slate-600 hover:bg-brand-400') + '"></button>').join('');
         }
-        function getTodayDayName() {
-            return ['ahad', 'senin', 'selasa', 'rabu', 'kamis', 'jumat', 'sabtu'][new Date().getDay()];
+        function resetHaditsTimer() {
+            clearInterval(haditsTimer);
+            const list = (SITE_CONFIG.daftar_hadits || []).filter(h => h && h.teks);
+            if (SITE_CONFIG.hadits_enabled === false || list.length <= 1) return;
+            const durasiMs = Math.max(2, Number(SITE_CONFIG.hadits_durasi) || 6) * 1000;
+            haditsTimer = setInterval(() => {
+                currentHaditsIdx = (currentHaditsIdx + 1) % list.length;
+                renderHaditsSlide(currentHaditsIdx);
+            }, durasiMs);
         }
-        function getPrayerTimeMinutes(keyword) {
-            const kw = keyword.toLowerCase();
-            const map = { subuh: 'Subuh', shubuh: 'Subuh', dzuhur: 'Dzuhur', jumat: 'Dzuhur', "jum'at": 'Dzuhur', ashar: 'Ashar', maghrib: 'Maghrib', isya: 'Isya' };
-            for (const [k, name] of Object.entries(map)) {
-                if (kw.includes(k)) {
-                    const p = SITE_CONFIG.jadwal_sholat.find(x => x.nama.toLowerCase() === name.toLowerCase());
-                    if (p) {
-                        const [h, m] = p.jam.split(':').map(Number);
-                        return (h * 60 + m) + (kw.includes('dhuha') ? 0 : 15);
-                    }
-                }
+        function goToHaditsSlide(idx) {
+            currentHaditsIdx = idx;
+            renderHaditsSlide(currentHaditsIdx);
+            resetHaditsTimer();
+        }
+        function initHaditsSlider() {
+            renderHaditsSlide(0);
+            resetHaditsTimer();
+            const card = document.getElementById('hadits-card');
+            if (card) {
+                card.addEventListener('mouseenter', () => clearInterval(haditsTimer));
+                card.addEventListener('mouseleave', () => resetHaditsTimer());
             }
-            return null;
-        }
-        function formatCountdown(targetMinutes) {
-            const now = new Date();
-            const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-            const diffSec = (targetMinutes * 60) - nowSec;
-            if (diffSec <= -5400) return { label: 'Selesai', active: false, done: true };
-            if (diffSec <= 0) return { label: 'Sedang Berlangsung', active: true, done: false };
-            const h = Math.floor(diffSec / 3600);
-            const m = Math.floor((diffSec % 3600) / 60);
-            const s = diffSec % 60;
-            const pad = n => String(n).padStart(2, '0');
-            return { label: 'Mulai dalam ' + pad(h) + ':' + pad(m) + ':' + pad(s), active: false, done: false };
-        }
-        function renderTodayKajian() {
-            const container = document.getElementById('kajian-today-grid');
-            if (!container) return;
-            const today = getTodayDayName();
-            const todayList = SITE_CONFIG.daftar_kajian.filter(item => {
-                const w = (item.waktu || '').toLowerCase();
-                if (today === 'jumat') return w.includes('jumat') || w.includes("jum'at");
-                return w.includes(today);
-            });
-            if (!todayList.length) {
-                container.innerHTML = '<div class="col-span-full bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-8 text-center text-sm text-slate-500">Tidak ada jadwal kajian khusus untuk hari ini. Klik <strong>Lihat Semua Jadwal</strong> untuk melihat agenda pekanan.</div>';
-                return;
-            }
-            const btnTxt = (SITE_CONFIG.texts && SITE_CONFIG.texts.kajian_btn) || 'Lihat Detail';
-            container.innerHTML = todayList.map(item => {
-                const targetMin = getPrayerTimeMinutes(item.waktu || '');
-                const cd = targetMin !== null ? formatCountdown(targetMin) : { label: 'Sesuai Jadwal', active: false, done: false };
-                const badgeCls = cd.active ? 'bg-emerald-500 text-white animate-pulse' : cd.done ? 'bg-slate-200 dark:bg-slate-800 text-slate-500' : 'bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300';
-                return '<article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 flex flex-col justify-between shadow-sm hover:border-brand-500/40 transition-all"><div><div class="flex items-center justify-between gap-2 mb-3"><span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">#' + item.kategori + '</span><span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tabular-nums ' + badgeCls + '">' + cd.label + '</span></div><h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug mb-1.5">' + item.judul + '</h3><p class="text-sm font-medium text-slate-600 dark:text-slate-300 mb-3">' + item.pemateri + '</p><p class="text-xs text-slate-500 dark:text-slate-400 mb-5">' + item.waktu + '</p></div><button onclick="openKajianModal(' + item.id + ')" class="w-full py-2.5 px-4 rounded-xl bg-surface dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-900 dark:hover:bg-brand-600 hover:text-white transition-all">' + btnTxt + '</button></article>';
-            }).join('');
         }
         let currentInfaqSlide = 0, infaqSlideTimer;
         function renderInfaqSlide(index) {
@@ -758,7 +849,7 @@
             const toast = document.getElementById('toast'); toast.classList.remove('opacity-0', 'translate-y-4'); toast.classList.add('opacity-100', 'translate-y-0');
             clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.classList.remove('opacity-100', 'translate-y-0'); toast.classList.add('opacity-0', 'translate-y-4'); }, 2500);
         }
-        applyConfig(); updateClockAndPrayers(); initInfaqSlider(); renderTodayKajian(); renderKajian('Semua'); renderDonasi(); renderDokumentasi(); observeReveals(); setInterval(updateClockAndPrayers, 30000); setInterval(renderTodayKajian, 1000);
+        applyConfig(); updateClockAndPrayers(); initHaditsSlider(); initInfaqSlider(); renderKajian('Semua'); renderDonasi(); renderDokumentasi(); observeReveals(); setInterval(updateClockAndPrayers, 1000);
     </script>
 </body>
 </html>
