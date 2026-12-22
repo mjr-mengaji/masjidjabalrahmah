@@ -9,26 +9,6 @@
     
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-  tailwind.config = {
-    darkMode: 'class',
-  }
-</script><button id="theme-toggle" onclick="toggleTheme()" class="p-2 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition" aria-label="Ganti Mode Gelap/Terang">
-  <span id="theme-icon">🌙</span>
-</button>const themeIcon = document.getElementById('theme-icon');
-const htmlEl = document.documentElement;
-
-if (localStorage.getItem('theme') === 'dark') {
-  htmlEl.classList.add('dark');
-  if (themeIcon) themeIcon.textContent = '☀️';
-}
-
-function toggleTheme() {
-  htmlEl.classList.toggle('dark');
-  const isDark = htmlEl.classList.contains('dark');
-  localStorage.setItem('theme', isDark ? 'dark' : 'light');
-  if (themeIcon) themeIcon.textContent = isDark ? '☀️' : '🌙';
-}
     
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,6 +17,7 @@ function toggleTheme() {
     
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
@@ -64,6 +45,10 @@ function toggleTheme() {
             background-color: #FAFAFA;
             color: #0F172A;
             -webkit-font-smoothing: antialiased;
+        }
+        html.dark body {
+            background-color: #020617;
+            color: #F8FAFC;
         }
 
         /* 1. Scroll Progress Bar */
@@ -174,7 +159,7 @@ function toggleTheme() {
         }
     </style>
 </head>
-<body class="font-sans antialiased selection:bg-brand-100 selection:text-brand-900">
+<body class="font-sans antialiased selection:bg-brand-100 selection:text-brand-900 bg-surface text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
 
     <!-- Scroll Progress Bar Tipis Emerald -->
     <div id="scroll-progress" aria-hidden="true"></div>
@@ -182,38 +167,41 @@ function toggleTheme() {
     <!-- ==========================================================
          1. HEADER STICKY
          ========================================================== -->
-    <header class="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-md border-b border-slate-200/70 transition-shadow duration-300" id="site-header">
+    <header class="sticky top-0 z-40 w-full bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800 transition-all duration-300" id="site-header">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 md:h-20">
                 <!-- Logo & Nama Masjid -->
                 <a href="#beranda" class="flex items-center gap-3 group min-w-0">
-                    <div id="header-logo-container" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center overflow-hidden border border-slate-200/50 transition-transform duration-300 group-hover:scale-105 shrink-0">
+                    <div id="header-logo-container" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-center overflow-hidden border border-slate-200/50 dark:border-slate-700 transition-transform duration-300 group-hover:scale-105 shrink-0">
                         <svg class="w-5 h-5 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 3L4 9v12h16V9l-8-6z"/>
                             <path d="M9 21v-6a3 3 0 0 1 6 0v6"/>
                         </svg>
                     </div>
                     <div class="flex flex-col min-w-0">
-                        <span id="site-name-header" class="font-bold text-slate-900 text-sm sm:text-base leading-tight tracking-tight truncate">Masjid Jabal Rahmah</span>
-                        <span id="site-tagline-header" class="text-[11px] font-medium text-slate-500 leading-tight truncate">Batam, Kepulauan Riau</span>
+                        <span id="site-name-header" class="font-bold text-slate-900 dark:text-white text-sm sm:text-base leading-tight tracking-tight truncate">Masjid Jabal Rahmah</span>
+                        <span id="site-tagline-header" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-tight truncate">Bengkong Nusantara, Batam</span>
                     </div>
                 </a>
 
                 <!-- Navigasi Desktop -->
-                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-                    <a href="#beranda" class="hover:text-slate-900 transition-colors">Beranda</a>
-                    <a href="#jadwal" class="hover:text-slate-900 transition-colors">Jadwal Sholat</a>
-                    <a href="#kajian" class="hover:text-slate-900 transition-colors">Jadwal Kajian</a>
-                    <a href="#infaq" class="hover:text-slate-900 transition-colors">Infaq</a>
-                    <a href="#kontak" class="hover:text-slate-900 transition-colors">Kontak</a>
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#beranda" class="hover:text-slate-900 dark:hover:text-white transition-colors">Beranda</a>
+                    <a href="#jadwal" class="hover:text-slate-900 dark:hover:text-white transition-colors">Jadwal Sholat</a>
+                    <a href="#kajian" class="hover:text-slate-900 dark:hover:text-white transition-colors">Jadwal Kajian</a>
+                    <a href="#infaq" class="hover:text-slate-900 dark:hover:text-white transition-colors">Infaq</a>
+                    <a href="#kontak" class="hover:text-slate-900 dark:hover:text-white transition-colors">Kontak</a>
                 </nav>
 
-                <!-- Tombol CTA & Mobile Menu Toggle -->
+                <!-- Tombol Dark Mode, CTA & Mobile Menu Toggle -->
                 <div class="flex items-center gap-2.5 shrink-0">
-                    <a href="#infaq" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 rounded-full hover:bg-brand-600 hover:-translate-y-0.5 transition-all duration-200 shadow-sm">
+                    <button id="theme-toggle" onclick="toggleTheme()" class="p-2 rounded-full border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Ganti Mode Gelap/Terang" title="Ganti Mode Gelap/Terang">
+                        <span id="theme-icon" class="text-sm leading-none block w-4 h-4 flex items-center justify-center">🌙</span>
+                    </button>
+                    <a href="#infaq" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 dark:bg-brand-600 rounded-full hover:bg-brand-600 dark:hover:bg-brand-500 hover:-translate-y-0.5 transition-all duration-200 shadow-sm">
                         Infaq
                     </a>
-                    <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" class="md:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">
+                    <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" class="md:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
                         <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
@@ -226,14 +214,14 @@ function toggleTheme() {
         </div>
 
         <!-- Dropdown Menu Mobile -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-1 shadow-sm fade-in">
-            <a href="#beranda" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50">Beranda</a>
-            <a href="#jadwal" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50">Jadwal Sholat</a>
-            <a href="#kajian" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50">Jadwal Kajian</a>
-            <a href="#infaq" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50">Infaq</a>
-            <a href="#kontak" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50">Kontak</a>
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-5 space-y-1 shadow-sm fade-in">
+            <a href="#beranda" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Beranda</a>
+            <a href="#jadwal" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Jadwal Sholat</a>
+            <a href="#kajian" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Jadwal Kajian</a>
+            <a href="#infaq" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Infaq</a>
+            <a href="#kontak" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Kontak</a>
             <div class="pt-2">
-                <a href="#infaq" class="mobile-link flex items-center justify-center w-full px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 rounded-full hover:bg-brand-600 transition-colors">
+                <a href="#infaq" class="mobile-link flex items-center justify-center w-full px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 dark:bg-brand-600 rounded-full hover:bg-brand-600 dark:hover:bg-brand-500 transition-colors">
                     Salurkan Infaq
                 </a>
             </div>
@@ -246,7 +234,7 @@ function toggleTheme() {
              ========================================================== -->
         <section id="beranda" class="pt-6 pb-8 md:pt-10 md:pb-12">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="relative rounded-[2rem] overflow-hidden bg-slate-900 border border-slate-200/60 shadow-sm min-h-[360px] sm:min-h-[440px] flex items-end">
+                <div class="relative rounded-[2rem] overflow-hidden bg-slate-900 border border-slate-200/60 dark:border-slate-800 shadow-sm min-h-[360px] sm:min-h-[440px] flex items-end">
                     <img id="hero-banner-img" src="" alt="Banner Masjid Jabal Rahmah" class="absolute inset-0 w-full h-full object-cover opacity-80 ken-burns">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-transparent"></div>
 
@@ -290,13 +278,13 @@ function toggleTheme() {
         <!-- Widget Jadwal Sholat Otomatis -->
         <section id="jadwal" class="py-4 md:py-6">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="reveal bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-8 shadow-sm">
+                <div class="reveal bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-8 shadow-sm transition-colors duration-300">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
                         <div>
-                            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Jadwal Sholat Hari Ini</h2>
-                            <p id="current-date-label" class="text-xs sm:text-sm text-slate-500 mt-0.5">Memuat tanggal...</p>
+                            <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Jadwal Sholat Hari Ini</h2>
+                            <p id="current-date-label" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Memuat tanggal...</p>
                         </div>
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold w-fit">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-xs font-semibold w-fit">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
@@ -318,16 +306,16 @@ function toggleTheme() {
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
                     <div>
-                        <span class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold mb-3">#Kajian</span>
-                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Agenda & Jadwal Kajian</h2>
-                        <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-xl">Ikuti majelis ilmu bersama para asatidzah untuk menambah pemahaman agama dan mempererat ukhuwah.</p>
+                        <span class="inline-block px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-xs font-semibold mb-3">#Kajian</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Agenda & Jadwal Kajian</h2>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2 max-w-xl">Ikuti majelis ilmu bersama para asatidzah untuk menambah pemahaman agama dan mempererat ukhuwah.</p>
                     </div>
 
                     <div class="flex flex-wrap gap-2" id="kajian-filters">
-                        <button data-filter="Semua" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-900 text-white transition-all duration-200">Semua</button>
-                        <button data-filter="Rutin" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600 hover:border-slate-300 transition-all duration-200">Rutin</button>
-                        <button data-filter="Tematik" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600 hover:border-slate-300 transition-all duration-200">Tematik</button>
-                        <button data-filter="Tahsin" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600 hover:border-slate-300 transition-all duration-200">Tahsin</button>
+                        <button data-filter="Semua" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-900 dark:bg-brand-600 text-white transition-all duration-200">Semua</button>
+                        <button data-filter="Rutin" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600 transition-all duration-200">Rutin</button>
+                        <button data-filter="Tematik" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600 transition-all duration-200">Tematik</button>
+                        <button data-filter="Tahsin" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600 transition-all duration-200">Tahsin</button>
                     </div>
                 </div>
 
@@ -342,7 +330,7 @@ function toggleTheme() {
              ========================================================== -->
         <section id="infaq" class="py-10 md:py-16">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="reveal bg-slate-900 rounded-[2rem] p-7 sm:p-10 md:p-12 text-white relative overflow-hidden">
+                <div class="reveal bg-slate-900 dark:bg-slate-900/90 dark:border dark:border-slate-800 rounded-[2rem] p-7 sm:p-10 md:p-12 text-white relative overflow-hidden">
                     <div class="absolute -top-24 -right-24 w-72 h-72 bg-brand-500/20 rounded-full blur-3xl pointer-events-none float-ornament"></div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
@@ -380,7 +368,7 @@ function toggleTheme() {
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/5 border border-white/10 rounded-2xl p-5">
                                 <div>
                                     <p id="bank-name" class="text-xs text-slate-300 font-medium">Bank Syariah Indonesia (BSI)</p>
-                                    <p id="bank-number" class="text-2xl font-extrabold tracking-tight text-white mt-0.5 tabular-nums">7123456789</p>
+                                    <p id="bank-number" class="text-2xl font-extrabold tracking-tight text-white mt-0.5 tabular-nums">7183377218</p>
                                     <p id="bank-holder" class="text-xs text-slate-400 mt-0.5">a.n. Masjid Jabal Rahmah</p>
                                 </div>
                                 <button onclick="copyRekening()" class="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-slate-900 bg-white rounded-xl hover:bg-brand-50 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 shrink-0">
@@ -413,43 +401,43 @@ function toggleTheme() {
     <!-- ==========================================================
          5. FOOTER BERSIH
          ========================================================== -->
-    <footer id="kontak" class="reveal mt-16 bg-white border-t border-slate-200/80 pt-14 pb-8">
+    <footer id="kontak" class="reveal mt-16 bg-white dark:bg-slate-900 border-t border-slate-200/80 dark:border-slate-800 pt-14 pb-8 transition-colors duration-300">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-100">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-100 dark:border-slate-800">
                 <div class="md:col-span-5">
                     <div class="flex items-center gap-3 mb-4">
-                        <div id="footer-logo-container" class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center overflow-hidden shrink-0">
+                        <div id="footer-logo-container" class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-center overflow-hidden shrink-0">
                             <svg class="w-4 h-4 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M12 3L4 9v12h16V9l-8-6z"/>
                                 <path d="M9 21v-6a3 3 0 0 1 6 0v6"/>
                             </svg>
                         </div>
-                        <span id="footer-name" class="font-bold text-slate-900 text-base">Masjid Jabal Rahmah</span>
+                        <span id="footer-name" class="font-bold text-slate-900 dark:text-white text-base">Masjid Jabal Rahmah</span>
                     </div>
-                    <p class="text-sm text-slate-600 leading-relaxed max-w-sm">
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
                         Pusat ibadah, kajian ilmu, dan kegiatan sosial masyarakat yang ramah untuk seluruh kalangan.
                     </p>
                 </div>
 
                 <div class="md:col-span-4">
                     <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Alamat</h4>
-                    <p id="footer-address" class="text-sm text-slate-600 leading-relaxed mb-3">
-                        Jl. Jabal Rahmah No. 12, Batam Kota, Kepulauan Riau 29432
+                    <p id="footer-address" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
+                        Komplek Bengkong Nusantara, Blok D No.1, Sadai, Kec. Bengkong, Kota Batam, Kepulauan Riau, 29444
                     </p>
-                    <p id="footer-email" class="text-sm text-slate-500">info@masjidjabalrahmah.or.id</p>
+                    <p id="footer-email" class="text-sm text-slate-500 dark:text-slate-400">mjrbatam@gmail.com</p>
                 </div>
 
                 <div class="md:col-span-3">
                     <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Media Sosial</h4>
-                    <div class="flex flex-col space-y-2.5 text-sm font-medium text-slate-600">
-                        <a id="social-ig" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 transition-colors">Instagram</a>
-                        <a id="social-yt" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 transition-colors">YouTube</a>
-                        <a id="social-wa" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 transition-colors">WhatsApp</a>
+                    <div class="flex flex-col space-y-2.5 text-sm font-medium text-slate-600 dark:text-slate-300">
+                        <a id="social-ig" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Instagram</a>
+                        <a id="social-yt" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">YouTube</a>
+                        <a id="social-wa" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">WhatsApp</a>
                     </div>
                 </div>
             </div>
 
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
                 <p id="footer-copyright">&copy; 2026 Masjid Jabal Rahmah. Hak cipta dilindungi.</p>
                 <p>Dibangun dengan semangat berbagi & kebersamaan.</p>
             </div>
@@ -460,26 +448,26 @@ function toggleTheme() {
          MODAL DETAIL KAJIAN
          ========================================================== -->
     <div id="kajian-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-        <div class="modal-panel bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative">
-            <button onclick="closeKajianModal()" aria-label="Tutup Modal" class="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors">
+        <div class="modal-panel bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 dark:border-slate-800 relative">
+            <button onclick="closeKajianModal()" aria-label="Tutup Modal" class="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200 transition-colors">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
 
-            <span id="modal-badge" class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold mb-3">#Rutin</span>
-            <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug mb-2">Judul Kajian</h3>
-            <p id="modal-speaker" class="text-sm font-medium text-slate-600 mb-5">Pemateri</p>
+            <span id="modal-badge" class="inline-block px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-xs font-semibold mb-3">#Rutin</span>
+            <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-snug mb-2">Judul Kajian</h3>
+            <p id="modal-speaker" class="text-sm font-medium text-slate-600 dark:text-slate-300 mb-5">Pemateri</p>
 
-            <div class="space-y-3 bg-surface rounded-2xl p-4 border border-slate-200/70 mb-6 text-sm">
-                <div class="flex items-center gap-3 text-slate-700">
-                    <svg class="w-4 h-4 text-brand-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="space-y-3 bg-surface dark:bg-slate-800/60 rounded-2xl p-4 border border-slate-200/70 dark:border-slate-700 mb-6 text-sm">
+                <div class="flex items-center gap-3 text-slate-700 dark:text-slate-200">
+                    <svg class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                     </svg>
                     <span id="modal-time">Waktu</span>
                 </div>
-                <div class="flex items-center gap-3 text-slate-700">
-                    <svg class="w-4 h-4 text-brand-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="flex items-center gap-3 text-slate-700 dark:text-slate-200">
+                    <svg class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
                     </svg>
@@ -487,9 +475,9 @@ function toggleTheme() {
                 </div>
             </div>
 
-            <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed mb-7">Deskripsi singkat kajian...</p>
+            <p id="modal-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-7">Deskripsi singkat kajian...</p>
 
-            <button onclick="closeKajianModal()" class="w-full py-3 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors">
+            <button onclick="closeKajianModal()" class="w-full py-3 rounded-xl bg-slate-900 dark:bg-brand-600 text-white text-sm font-semibold hover:bg-slate-800 dark:hover:bg-brand-500 transition-colors">
                 Tutup Informasi
             </button>
         </div>
@@ -499,18 +487,18 @@ function toggleTheme() {
          MODAL PERBESAR QRIS
          ========================================================== -->
     <div id="qris-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-        <div class="modal-panel bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 relative text-center">
-            <button onclick="closeQrisModal()" aria-label="Tutup QRIS" class="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors">
+        <div class="modal-panel bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 dark:border-slate-800 relative text-center">
+            <button onclick="closeQrisModal()" aria-label="Tutup QRIS" class="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200 transition-colors">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
             <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Scan QRIS Infaq</span>
-            <h3 id="qris-modal-title" class="text-lg font-bold text-slate-900 mt-1 mb-4">Masjid Jabal Rahmah</h3>
-            <div class="aspect-square bg-slate-50 rounded-2xl border border-slate-100 p-4 flex items-center justify-center mb-5">
+            <h3 id="qris-modal-title" class="text-lg font-bold text-slate-900 dark:text-white mt-1 mb-4">Masjid Jabal Rahmah</h3>
+            <div class="aspect-square bg-white rounded-2xl border border-slate-100 p-4 flex items-center justify-center mb-5">
                 <img id="qris-modal-img" src="" alt="QRIS Diperbesar" class="w-full h-full object-contain">
             </div>
-            <p class="text-xs text-slate-500">Dapat di-scan menggunakan semua aplikasi e-Wallet & Mobile Banking.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Dapat di-scan menggunakan semua aplikasi e-Wallet & Mobile Banking.</p>
         </div>
     </div>
 
@@ -518,7 +506,7 @@ function toggleTheme() {
          TOAST NOTIFICATION
          ========================================================== -->
     <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
-        <div class="flex items-center gap-2.5 px-5 py-3 rounded-full bg-slate-900 text-white text-sm font-medium shadow-xl">
+        <div class="flex items-center gap-2.5 px-5 py-3 rounded-full bg-slate-900 dark:bg-slate-800 text-white text-sm font-medium shadow-xl border border-slate-700/50">
             <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
             </svg>
@@ -537,8 +525,8 @@ function toggleTheme() {
          */
         const SITE_CONFIG = {
             nama_masjid: "Masjid Jabal Rahmah",
-            tagline: "Bengkong Nusantara,Batam",
-            alamat: "Komplek Bengkong Nusantara, Blok D No.1, Sadai, Kec. Bengkong, Kota Batam, Kepulauan Riau,  29444",
+            tagline: "Bengkong Nusantara, Batam",
+            alamat: "Komplek Bengkong Nusantara, Blok D No.1, Sadai, Kec. Bengkong, Kota Batam, Kepulauan Riau, 29444",
             email: "mjrbatam@gmail.com",
 
             logo_url: "logo.jpg",
@@ -660,6 +648,22 @@ function toggleTheme() {
                 <rect x="148" y="164" width="32" height="16" fill="#0f172a"/>
             </svg>
         `);
+
+        // Dark Mode Toggle Logic
+        const themeIcon = document.getElementById('theme-icon');
+        const htmlEl = document.documentElement;
+
+        if (localStorage.getItem('theme') === 'dark') {
+            htmlEl.classList.add('dark');
+            if (themeIcon) themeIcon.textContent = '☀️';
+        }
+
+        function toggleTheme() {
+            htmlEl.classList.toggle('dark');
+            const isDark = htmlEl.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            if (themeIcon) themeIcon.textContent = isDark ? '☀️' : '🌙';
+        }
 
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         let infaqAnimated = false;
@@ -790,15 +794,15 @@ function toggleTheme() {
                 return `
                     <div class="rounded-2xl p-4 text-center transition-all duration-300 border hover:-translate-y-1 ${
                         isNext
-                        ? 'bg-slate-900 text-white border-slate-900 shadow-md prayer-active-pulse'
-                        : 'bg-surface text-slate-900 border-slate-200/70 hover:border-brand-500/40'
+                        ? 'bg-slate-900 dark:bg-brand-600 text-white border-slate-900 dark:border-brand-500 shadow-md prayer-active-pulse'
+                        : 'bg-surface dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 border-slate-200/70 dark:border-slate-700 hover:border-brand-500/40'
                     }">
                         <div class="flex items-center justify-center gap-1.5 mb-1">
-                            <span class="text-xs font-semibold ${isNext ? 'text-brand-400' : 'text-slate-500'}">${p.nama}</span>
-                            ${isNext ? '<span class="w-1.5 h-1.5 rounded-full bg-brand-400 animate-pulse"></span>' : ''}
+                            <span class="text-xs font-semibold ${isNext ? 'text-brand-400 dark:text-brand-100' : 'text-slate-500 dark:text-slate-400'}">${p.nama}</span>
+                            ${isNext ? '<span class="w-1.5 h-1.5 rounded-full bg-brand-400 dark:bg-white animate-pulse"></span>' : ''}
                         </div>
                         <p class="text-xl sm:text-2xl font-bold tracking-tight tabular-nums">${p.jam}</p>
-                        <p class="text-[10px] font-medium mt-1 ${isNext ? 'text-slate-300' : 'text-transparent'}">${isNext ? 'Selanjutnya' : '-'}</p>
+                        <p class="text-[10px] font-medium mt-1 ${isNext ? 'text-slate-300 dark:text-brand-50' : 'text-transparent'}">${isNext ? 'Selanjutnya' : '-'}</p>
                     </div>
                 `;
             }).join('');
@@ -812,38 +816,38 @@ function toggleTheme() {
 
             document.getElementById('kajian-grid').innerHTML = list.length
                 ? list.map((item, idx) => `
-                    <article style="animation-delay: ${idx * 65}ms" class="bg-white rounded-3xl border border-slate-200/80 p-6 flex flex-col justify-between hover:border-brand-500/40 hover:shadow-md hover:-translate-y-1 transition-all duration-300 opacity-0 fade-in">
+                    <article style="animation-delay: ${idx * 65}ms" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 flex flex-col justify-between hover:border-brand-500/40 hover:shadow-md hover:-translate-y-1 transition-all duration-300 opacity-0 fade-in">
                         <div>
                             <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-4 ${
-                                item.kategori === 'Tematik' ? 'bg-amber-50 text-amber-700' :
-                                item.kategori === 'Tahsin' ? 'bg-sky-50 text-sky-700' :
-                                'bg-brand-50 text-brand-700'
+                                item.kategori === 'Tematik' ? 'bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400' :
+                                item.kategori === 'Tahsin' ? 'bg-sky-50 dark:bg-sky-900/30 text-sky-700 dark:text-sky-400' :
+                                'bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-400'
                             }">#${item.kategori}</span>
-                            <h3 class="text-lg font-bold text-slate-900 leading-snug mb-2">${item.judul}</h3>
-                            <p class="text-sm font-medium text-slate-600 mb-4">${item.pemateri}</p>
-                            <div class="flex items-center gap-2 text-xs text-slate-500 mb-6">
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug mb-2">${item.judul}</h3>
+                            <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mb-4">${item.pemateri}</p>
+                            <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-6">
                                 <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                 </svg>
                                 <span>${item.waktu}</span>
                             </div>
                         </div>
-                        <button onclick="openKajianModal(${item.id})" class="w-full py-2.5 px-4 rounded-xl bg-surface border border-slate-200/80 text-xs sm:text-sm font-semibold text-slate-800 hover:bg-slate-900 hover:text-white hover:border-slate-900 active:scale-[0.98] transition-all duration-200">
+                        <button onclick="openKajianModal(${item.id})" class="w-full py-2.5 px-4 rounded-xl bg-surface dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-900 dark:hover:bg-brand-600 hover:text-white hover:border-slate-900 dark:hover:border-brand-600 active:scale-[0.98] transition-all duration-200">
                             Lihat Detail
                         </button>
                     </article>
                 `).join('')
-                : `<p class="col-span-full text-center text-sm text-slate-500 py-8">Belum ada jadwal kajian di kategori ini.</p>`;
+                : `<p class="col-span-full text-center text-sm text-slate-500 dark:text-slate-400 py-8">Belum ada jadwal kajian di kategori ini.</p>`;
         }
 
         document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.filter-btn').forEach(b => {
-                    b.classList.remove('bg-slate-900', 'text-white');
-                    b.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-600');
+                    b.classList.remove('bg-slate-900', 'dark:bg-brand-600', 'text-white');
+                    b.classList.add('bg-white', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-700', 'text-slate-600', 'dark:text-slate-300');
                 });
-                btn.classList.add('bg-slate-900', 'text-white');
-                btn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-600');
+                btn.classList.add('bg-slate-900', 'dark:bg-brand-600', 'text-white');
+                btn.classList.remove('bg-white', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-700', 'text-slate-600', 'dark:text-slate-300');
                 renderKajian(btn.dataset.filter);
             });
         });
