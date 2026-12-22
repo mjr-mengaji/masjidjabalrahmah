@@ -293,7 +293,7 @@
 
     <main class="min-h-[70vh]">
         <!-- ==========================================================
-             VIEW 1: BERANDA (COVER MAJALAH — 6 ELEMEN SEKILAS)
+             VIEW 1: BERANDA (COVER MAJALAH — KOTAK LANGSUNG BISA DIKLIK)
              ========================================================== -->
         <div id="page-beranda" class="page-view fade-in">
             <!-- 1. BANNER HERO DENGAN ANIMASI LANGIT DINAMIS -->
@@ -326,7 +326,7 @@
                             </p>
                             <div class="flex flex-wrap items-center gap-3">
                                 <button onclick="switchPage('kajian')" class="px-5 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 bg-white rounded-full hover:bg-brand-50 transition-all shadow-sm">
-                                    Jadwal Kajian →
+                                    Jadwal Kajian
                                 </button>
                                 <button onclick="switchPage('donasi')" class="px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-brand-600 rounded-full hover:bg-brand-500 transition-all shadow-sm">
                                     Salurkan Infaq
@@ -346,31 +346,28 @@
                                 <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Jadwal Sholat Hari Ini</h2>
                                 <p id="current-date-label" class="text-xs text-slate-500 dark:text-slate-400">Memuat tanggal...</p>
                             </div>
-                            <span id="live-clock" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-xs font-semibold w-fit">--:-- WIB</span>
+                            <span id="live-clock" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-xs font-semibold w-fit">--:--:-- WIB</span>
                         </div>
                         <div id="prayer-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
                     </div>
                 </div>
             </section>
 
-            <!-- 3. HITUNG MUNDUR (SHALAT → KAJIAN) & 4. NASEHAT (SLIDE HADITS) -->
+            <!-- 3. HITUNG MUNDUR WAKTU SHALAT & 4. NASEHAT (SLIDE HADITS) -->
             <section class="py-4">
                 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                        <!-- Hitung Mundur Otomatis -->
+                        <!-- Hitung Mundur Waktu Shalat -->
                         <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 flex flex-col justify-between shadow-sm">
                             <div>
-                                <span id="cd-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-[11px] font-semibold mb-3">
-                                    ⏳ Menuju Waktu Sholat
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-[11px] font-semibold mb-3">
+                                    ⏳ Menuju Waktu Shalat
                                 </span>
                                 <h3 id="cd-title" class="text-lg font-bold text-slate-900 dark:text-white leading-snug">Menghitung...</h3>
                                 <p id="cd-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
                             </div>
-                            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
-                                <div id="cd-timer" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">00:00:00</div>
-                                <button onclick="switchPage('kajian')" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline shrink-0">
-                                    Semua kajian →
-                                </button>
+                            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+                                <div id="cd-timer" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">00:00:00</div>
                             </div>
                         </div>
 
@@ -392,18 +389,13 @@
                 </div>
             </section>
 
-            <!-- 5. SEKILAS DONASI -->
+            <!-- 5. KOTAK SEKILAS DONASI (KLIK KOTAK LANGSUNG BUKA LEMBAR DONASI) -->
             <section class="py-5">
                 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="bg-slate-900 dark:bg-slate-900/90 dark:border dark:border-slate-800 rounded-[2rem] p-6 sm:p-8 text-white relative overflow-hidden">
-                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
-                            <div>
-                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/10 text-brand-100 text-[11px] font-semibold mb-1.5">#Infaq & Donasi</span>
-                                <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Sekilas Program Donasi</h2>
-                            </div>
-                            <button onclick="switchPage('donasi')" class="text-xs sm:text-sm font-semibold text-brand-400 hover:underline shrink-0 text-left">
-                                Lihat semua program →
-                            </button>
+                    <div onclick="switchPage('donasi')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')switchPage('donasi')" class="cursor-pointer group bg-slate-900 dark:bg-slate-900/90 border border-transparent hover:border-brand-500/60 dark:border-slate-800 rounded-[2rem] p-6 sm:p-8 text-white relative overflow-hidden transition-all duration-300 hover:shadow-xl">
+                        <div class="mb-5">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/10 text-brand-100 text-[11px] font-semibold mb-1.5">#Infaq & Donasi</span>
+                            <h2 class="text-xl sm:text-2xl font-bold tracking-tight group-hover:text-brand-400 transition-colors">Program Infaq & Donasi</h2>
                         </div>
 
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
@@ -412,10 +404,10 @@
                                 <div class="flex items-center justify-between mt-4 pt-3 border-t border-white/10">
                                     <div id="home-infaq-dots" class="flex items-center gap-2"></div>
                                     <div class="flex items-center gap-1.5">
-                                        <button onclick="prevInfaqSlide()" aria-label="Sebelumnya" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition-colors">
+                                        <button onclick="event.stopPropagation(); prevInfaqSlide()" aria-label="Sebelumnya" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition-colors">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                                         </button>
-                                        <button onclick="nextInfaqSlide()" aria-label="Berikutnya" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition-colors">
+                                        <button onclick="event.stopPropagation(); nextInfaqSlide()" aria-label="Berikutnya" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition-colors">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                                         </button>
                                     </div>
@@ -429,10 +421,10 @@
                                     <p id="home-bank-holder" class="text-xs text-slate-400 mt-0.5">a.n. Masjid Jabal Rahmah</p>
                                 </div>
                                 <div class="flex flex-wrap gap-2">
-                                    <button onclick="copyRekening()" class="flex-1 py-2.5 px-4 text-xs sm:text-sm font-semibold text-slate-900 bg-white rounded-xl hover:bg-brand-50 transition-all">
+                                    <button onclick="event.stopPropagation(); copyRekening()" class="flex-1 py-2.5 px-4 text-xs sm:text-sm font-semibold text-slate-900 bg-white rounded-xl hover:bg-brand-50 transition-all">
                                         Salin No. Rek
                                     </button>
-                                    <button onclick="openQrisModal()" class="py-2.5 px-4 text-xs sm:text-sm font-semibold text-white bg-brand-600 rounded-xl hover:bg-brand-500 transition-all">
+                                    <button onclick="event.stopPropagation(); openQrisModal()" class="py-2.5 px-4 text-xs sm:text-sm font-semibold text-white bg-brand-600 rounded-xl hover:bg-brand-500 transition-all">
                                         Lihat QRIS
                                     </button>
                                 </div>
@@ -442,19 +434,16 @@
                 </div>
             </section>
 
-            <!-- 6. SEKILAS DOKUMENTASI -->
+            <!-- 6. KOTAK SEKILAS DOKUMENTASI (KLIK KOTAK LANGSUNG BUKA LEMBAR DOKUMENTASI) -->
             <section class="py-6">
                 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="flex items-end justify-between gap-4 mb-5">
-                        <div>
+                    <div onclick="switchPage('dokumentasi')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')switchPage('dokumentasi')" class="cursor-pointer group bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-200/80 dark:border-slate-800 hover:border-brand-500/50 p-6 sm:p-8 shadow-sm hover:shadow-md transition-all duration-300">
+                        <div class="mb-5">
                             <span class="inline-block px-2.5 py-0.5 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-[11px] font-semibold mb-1.5">#Dokumentasi</span>
-                            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Sekilas Dokumentasi</h2>
+                            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">Dokumentasi Kegiatan</h2>
                         </div>
-                        <button onclick="switchPage('dokumentasi')" class="text-xs sm:text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline shrink-0">
-                            Lihat semua →
-                        </button>
+                        <div id="home-dok-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
                     </div>
-                    <div id="home-dok-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
                 </div>
             </section>
         </div>
@@ -642,12 +631,6 @@
             email: "mjrbatam@gmail.com",
             logo_url: "logo.jpg",
             qris_url: "qris rev.jpg",
-            kajian_terdekat: {
-                judul: "Kajian Rutin: Kitab Aqidah Thahawiyah",
-                tema: "Bersama Al-Ustadz Rahmat Nur Hidayat",
-                tanggal: "2026-12-23",
-                jam: "18:30"
-            },
             hadits_durasi: 6,
             daftar_hadits: [
                 { teks: "Sebaik-baik kalian adalah yang belajar Al-Qur’an dan mengajarkannya.", sumber: "HR. Al-Bukhari" },
@@ -748,6 +731,7 @@
         }
 
         function formatRupiah(num) { return 'Rp ' + Number(num || 0).toLocaleString('id-ID'); }
+        function pad2(n) { return String(Math.max(0, Math.floor(n))).padStart(2, '0'); }
 
         window.addEventListener('scroll', () => {
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -777,22 +761,22 @@
             document.getElementById('social-wa').href = SITE_CONFIG.sosial.whatsapp;
         }
 
-        // Jadwal Shalat & Hitung Mundur Otomatis (Shalat -> Kajian Terdekat)
+        // Jadwal Shalat & Hitung Mundur Murni Waktu Shalat
         function updateClockAndPrayers() {
             const now = new Date();
             document.getElementById('current-date-label').textContent = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-            document.getElementById('live-clock').textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} WIB`;
+            document.getElementById('live-clock').textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())} WIB`;
 
-            const currentMinutes = now.getHours() * 60 + now.getMinutes();
+            const currentSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
             let nextIdx = SITE_CONFIG.jadwal_sholat.findIndex(p => {
                 const [h, m] = p.jam.split(':').map(Number);
-                return (h * 60 + m) > currentMinutes;
+                return (h * 3600 + m * 60) > currentSec;
             });
-            const isAfterIsya = (nextIdx === -1);
-            if (isAfterIsya) nextIdx = 0;
+            const isTomorrow = (nextIdx === -1);
+            if (isTomorrow) nextIdx = 0;
 
             document.getElementById('prayer-grid').innerHTML = SITE_CONFIG.jadwal_sholat.map((p, idx) => {
-                const isNext = !isAfterIsya && idx === nextIdx;
+                const isNext = idx === nextIdx;
                 return `
                     <div class="rounded-2xl p-3.5 text-center border transition-all ${
                         isNext
@@ -801,48 +785,25 @@
                     }">
                         <span class="text-[11px] font-semibold ${isNext ? 'text-brand-400 dark:text-brand-100' : 'text-slate-500 dark:text-slate-400'}">${p.nama}</span>
                         <p class="text-lg sm:text-xl font-bold tabular-nums mt-0.5">${p.jam}</p>
-                        <p class="text-[10px] mt-0.5 ${isNext ? 'text-slate-300 dark:text-brand-50' : 'text-transparent'}">${isNext ? 'Selanjutnya' : '-'}</p>
+                        <p class="text-[10px] mt-0.5 ${isNext ? 'text-slate-300 dark:text-brand-50' : 'text-transparent'}">${isNext ? (isTomorrow ? 'Besok' : 'Selanjutnya') : '-'}</p>
                     </div>
                 `;
             }).join('');
-        }
 
-        function updateCountdown() {
-            const now = new Date();
-            const currentSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-            let nextPrayer = null;
-            for (const p of SITE_CONFIG.jadwal_sholat) {
-                const [h, m] = p.jam.split(':').map(Number);
-                const pSec = h * 3600 + m * 60;
-                if (pSec > currentSec) { nextPrayer = { ...p, diffSec: pSec - currentSec }; break; }
-            }
+            // Hitung mundur murni ke waktu shalat berikutnya (atau Subuh besok)
+            const nextPrayer = SITE_CONFIG.jadwal_sholat[nextIdx];
+            const [nh, nm] = nextPrayer.jam.split(':').map(Number);
+            let targetSec = nh * 3600 + nm * 60;
+            if (isTomorrow) targetSec += 86400;
+            const diffSec = Math.max(0, targetSec - currentSec);
 
-            const badge = document.getElementById('cd-badge');
-            const title = document.getElementById('cd-title');
-            const sub = document.getElementById('cd-subtitle');
-            const timer = document.getElementById('cd-timer');
+            const hh = pad2(diffSec / 3600);
+            const mm = pad2((diffSec % 3600) / 60);
+            const ss = pad2(diffSec % 60);
 
-            if (nextPrayer) {
-                const hh = String(Math.floor(nextPrayer.diffSec / 3600)).padStart(2, '0');
-                const mm = String(Math.floor((nextPrayer.diffSec % 3600) / 60)).padStart(2, '0');
-                const ss = String(nextPrayer.diffSec % 60).padStart(2, '0');
-                badge.textContent = '⏳ Menuju Waktu Sholat';
-                title.textContent = `Sholat ${nextPrayer.nama} (${nextPrayer.jam} WIB)`;
-                sub.textContent = 'Persiapkan diri untuk sholat berjamaah di masjid.';
-                timer.textContent = `${hh}:${mm}:${ss}`;
-            } else {
-                const k = SITE_CONFIG.kajian_terdekat;
-                const target = new Date(`${k.tanggal}T${k.jam}:00`);
-                let diff = Math.max(0, Math.floor((target - now) / 1000));
-                const d = Math.floor(diff / 86400); diff %= 86400;
-                const hh = String(Math.floor(diff / 3600)).padStart(2, '0');
-                const mm = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
-                const ss = String(diff % 60).padStart(2, '0');
-                badge.textContent = '📖 Kajian Terdekat';
-                title.textContent = k.judul;
-                sub.textContent = `${k.tema} • ${k.tanggal} (${k.jam} WIB)`;
-                timer.textContent = d > 0 ? `${d}h ${hh}:${mm}:${ss}` : `${hh}:${mm}:${ss}`;
-            }
+            document.getElementById('cd-title').textContent = `Shalat ${nextPrayer.nama} (${nextPrayer.jam} WIB)${isTomorrow ? ' • Besok' : ''}`;
+            document.getElementById('cd-subtitle').textContent = 'Mari bersiap menunaikan shalat tepat waktu di masjid.';
+            document.getElementById('cd-timer').textContent = `${hh}:${mm}:${ss}`;
         }
 
         // Slide Hadits / Nasehat Otomatis
@@ -925,7 +886,7 @@
                 content.style.opacity = '1';
             }, 150);
             document.getElementById('home-infaq-dots').innerHTML = list.map((_, i) => `
-                <button onclick="infaqSlideIdx=${i};renderInfaqSlide();" class="h-1.5 rounded-full transition-all ${i === infaqSlideIdx ? 'w-5 bg-brand-400' : 'w-1.5 bg-white/30'}"></button>
+                <button onclick="event.stopPropagation(); infaqSlideIdx=${i}; renderInfaqSlide();" class="h-1.5 rounded-full transition-all ${i === infaqSlideIdx ? 'w-5 bg-brand-400' : 'w-1.5 bg-white/30'}"></button>
             `).join('');
         }
         function nextInfaqSlide() { infaqSlideIdx = (infaqSlideIdx + 1) % SITE_CONFIG.program_donasi.length; renderInfaqSlide(); }
@@ -960,7 +921,20 @@
         }
 
         // Dokumentasi
-        function dokCardHtml(item, idx) {
+        function dokPreviewCardHtml(item) {
+            return `
+                <article class="bg-surface dark:bg-slate-800/80 rounded-2xl border border-slate-200/70 dark:border-slate-700 overflow-hidden">
+                    <div class="aspect-video bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                        <img src="${item.gambar}" alt="${item.judul}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-3.5">
+                        <span class="text-[11px] font-semibold text-brand-600 dark:text-brand-400">${item.tanggal}</span>
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-0.5 line-clamp-1">${item.judul}</h3>
+                    </div>
+                </article>
+            `;
+        }
+        function dokFullCardHtml(item, idx) {
             return `
                 <article onclick="openFotoModal(${idx})" class="cursor-pointer group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 overflow-hidden hover:border-brand-500/40 hover:shadow-md transition-all">
                     <div class="aspect-video bg-slate-100 dark:bg-slate-800 overflow-hidden">
@@ -974,8 +948,8 @@
             `;
         }
         function renderDokumentasi() {
-            document.getElementById('home-dok-grid').innerHTML = SITE_CONFIG.dokumentasi.slice(0, 3).map(dokCardHtml).join('');
-            document.getElementById('dokumentasi-grid').innerHTML = SITE_CONFIG.dokumentasi.map(dokCardHtml).join('');
+            document.getElementById('home-dok-grid').innerHTML = SITE_CONFIG.dokumentasi.slice(0, 3).map(dokPreviewCardHtml).join('');
+            document.getElementById('dokumentasi-grid').innerHTML = SITE_CONFIG.dokumentasi.map(dokFullCardHtml).join('');
         }
 
         // Modals
@@ -1053,15 +1027,13 @@
         initHeroSky();
         applyConfig();
         updateClockAndPrayers();
-        updateCountdown();
         renderHaditsSlide();
         renderKajian('Semua');
         renderInfaqSlide();
         renderDonasiFull();
         renderDokumentasi();
         switchPage('beranda');
-        setInterval(updateClockAndPrayers, 30000);
-        setInterval(updateCountdown, 1000);
+        setInterval(updateClockAndPrayers, 1000);
         setInterval(() => {
             haditsIdx = (haditsIdx + 1) % SITE_CONFIG.daftar_hadits.length;
             renderHaditsSlide();
