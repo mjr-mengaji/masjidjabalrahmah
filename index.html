@@ -6,6 +6,10 @@
     <title>Masjid Jabal Rahmah — Pusat Ibadah, Ilmu & Jamaah</title>
     <meta name="description" content="Website resmi Masjid Jabal Rahmah Batam. Informasi jadwal sholat harian, kajian rutin & tematik, serta transparansi infaq pembangunan.">
     
+    <!-- Favicon / Logo di Tab Browser -->
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <link rel="apple-touch-icon" href="logo.jpg">
+    
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     
@@ -353,37 +357,56 @@
                 </div>
             </section>
 
-            <!-- 3. HITUNG MUNDUR WAKTU SHALAT & 4. NASEHAT (SLIDE HADITS) -->
-            <section class="py-4">
+            <!-- 3. DUA HITUNG MUNDUR (WAKTU SHALAT & KAJIAN TERDEKAT) -->
+            <section class="py-3">
                 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                        <!-- Hitung Mundur Waktu Shalat -->
-                        <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 flex flex-col justify-between shadow-sm">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+                        <!-- Hitung Mundur 1: Waktu Shalat -->
+                        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 flex flex-col justify-between shadow-sm">
                             <div>
                                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-[11px] font-semibold mb-3">
                                     ⏳ Menuju Waktu Shalat
                                 </span>
-                                <h3 id="cd-title" class="text-lg font-bold text-slate-900 dark:text-white leading-snug">Menghitung...</h3>
-                                <p id="cd-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
+                                <h3 id="cd-sholat-title" class="text-lg font-bold text-slate-900 dark:text-white leading-snug">Menghitung...</h3>
+                                <p id="cd-sholat-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
                             </div>
                             <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
-                                <div id="cd-timer" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">00:00:00</div>
+                                <div id="cd-sholat-timer" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">00:00:00</div>
                             </div>
                         </div>
 
-                        <!-- Nasehat / Slide Hadits Otomatis -->
-                        <div class="lg:col-span-7 bg-brand-50/70 dark:bg-slate-900 rounded-3xl border border-brand-200/60 dark:border-slate-800 p-6 flex flex-col justify-between shadow-sm">
+                        <!-- Hitung Mundur 2: Kajian Terdekat -->
+                        <div onclick="switchPage('kajian')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')switchPage('kajian')" class="cursor-pointer group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 hover:border-amber-500/50 p-6 flex flex-col justify-between shadow-sm transition-all">
                             <div>
-                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-white dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-[11px] font-semibold mb-3">#Nasehat & Pengingat</span>
-                                <div id="hadits-content" class="transition-opacity duration-300 min-h-[76px] flex flex-col justify-center">
-                                    <p id="hadits-text" class="text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100 leading-relaxed italic"></p>
-                                    <p id="hadits-source" class="text-xs font-bold text-brand-700 dark:text-brand-400 mt-2"></p>
-                                </div>
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 text-[11px] font-semibold mb-3">
+                                    📖 Kajian Terdekat
+                                </span>
+                                <h3 id="cd-kajian-title" class="text-lg font-bold text-slate-900 dark:text-white leading-snug group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">Memuat jadwal kajian...</h3>
+                                <p id="cd-kajian-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
                             </div>
-                            <div class="mt-4 pt-3 border-t border-brand-200/50 dark:border-slate-800 flex items-center justify-between">
+                            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-end justify-between gap-2">
+                                <div id="cd-kajian-timer" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">00:00:00</div>
+                                <span class="text-xs font-semibold text-amber-600 dark:text-amber-400 shrink-0 pb-1">Lihat Kajian →</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. NASEHAT / SLIDE HADITS OTOMATIS -->
+            <section class="py-3">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-brand-50/70 dark:bg-slate-900 rounded-3xl border border-brand-200/60 dark:border-slate-800 p-6 flex flex-col justify-between shadow-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-white dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-[11px] font-semibold">#Nasehat & Pengingat</span>
+                            <div class="flex items-center gap-3">
                                 <div id="hadits-dots" class="flex items-center gap-1.5"></div>
-                                <span class="text-[11px] text-slate-500 dark:text-slate-400">Berganti otomatis</span>
+                                <span class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:inline">Berganti otomatis</span>
                             </div>
+                        </div>
+                        <div id="hadits-content" class="transition-opacity duration-300 min-h-[60px] flex flex-col justify-center">
+                            <p id="hadits-text" class="text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100 leading-relaxed italic"></p>
+                            <p id="hadits-source" class="text-xs font-bold text-brand-700 dark:text-brand-400 mt-1.5"></p>
                         </div>
                     </div>
                 </div>
@@ -641,6 +664,12 @@
             email: "mjrbatam@gmail.com",
             logo_url: "logo.jpg",
             qris_url: "qris rev.jpg",
+            kajian_terdekat: {
+                judul: "Kajian Rutin: Kitab Aqidah Thahawiyah",
+                tema: "Bersama Al-Ustadz Rahmat Nur Hidayat",
+                tanggal: "2026-12-23",
+                jam: "18:30"
+            },
             hadits_durasi: 6,
             daftar_hadits: [
                 { teks: "Sebaik-baik kalian adalah yang belajar Al-Qur’an dan mengajarkannya.", sumber: "HR. Al-Bukhari" },
@@ -771,12 +800,13 @@
             document.getElementById('social-wa').href = SITE_CONFIG.sosial.whatsapp;
         }
 
-        // Jadwal Shalat & Hitung Mundur Murni Waktu Shalat
+        // Jadwal Shalat + 2 Hitung Mundur (Waktu Shalat & Kajian Terdekat)
         function updateClockAndPrayers() {
             const now = new Date();
             document.getElementById('current-date-label').textContent = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
             document.getElementById('live-clock').textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())} WIB`;
 
+            // --- Hitung Mundur 1: Waktu Shalat ---
             const currentSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
             let nextIdx = SITE_CONFIG.jadwal_sholat.findIndex(p => {
                 const [h, m] = p.jam.split(':').map(Number);
@@ -806,13 +836,36 @@
             if (isTomorrow) targetSec += 86400;
             const diffSec = Math.max(0, targetSec - currentSec);
 
-            const hh = pad2(diffSec / 3600);
-            const mm = pad2((diffSec % 3600) / 60);
-            const ss = pad2(diffSec % 60);
+            document.getElementById('cd-sholat-title').textContent = `Shalat ${nextPrayer.nama} (${nextPrayer.jam} WIB)${isTomorrow ? ' • Besok' : ''}`;
+            document.getElementById('cd-sholat-subtitle').textContent = 'Mari bersiap menunaikan shalat tepat waktu di masjid.';
+            document.getElementById('cd-sholat-timer').textContent = `${pad2(diffSec / 3600)}:${pad2((diffSec % 3600) / 60)}:${pad2(diffSec % 60)}`;
 
-            document.getElementById('cd-title').textContent = `Shalat ${nextPrayer.nama} (${nextPrayer.jam} WIB)${isTomorrow ? ' • Besok' : ''}`;
-            document.getElementById('cd-subtitle').textContent = 'Mari bersiap menunaikan shalat tepat waktu di masjid.';
-            document.getElementById('cd-timer').textContent = `${hh}:${mm}:${ss}`;
+            // --- Hitung Mundur 2: Kajian Terdekat ---
+            const k = SITE_CONFIG.kajian_terdekat || {};
+            const kTitleEl = document.getElementById('cd-kajian-title');
+            const kSubEl = document.getElementById('cd-kajian-subtitle');
+            const kTimerEl = document.getElementById('cd-kajian-timer');
+
+            if (k.tanggal && k.jam) {
+                const kTarget = new Date(`${k.tanggal}T${k.jam}:00`);
+                const diffMs = kTarget - now;
+                kTitleEl.textContent = k.judul || 'Kajian Masjid Jabal Rahmah';
+                kSubEl.textContent = `${k.tema ? k.tema + ' • ' : ''}${kTarget.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' })} • ${k.jam} WIB`;
+
+                if (diffMs > 0) {
+                    const days = Math.floor(diffMs / 86400000);
+                    const hrs = Math.floor((diffMs % 86400000) / 3600000);
+                    const mins = Math.floor((diffMs % 3600000) / 60000);
+                    const secs = Math.floor((diffMs % 60000) / 1000);
+                    kTimerEl.textContent = `${days > 0 ? days + 'h ' : ''}${pad2(hrs)}:${pad2(mins)}:${pad2(secs)}`;
+                } else {
+                    kTimerEl.textContent = 'Sedang / Selesai';
+                }
+            } else {
+                kTitleEl.textContent = 'Belum ada jadwal kajian terdekat';
+                kSubEl.textContent = 'Cek halaman Kajian untuk melihat jadwal rutin.';
+                kTimerEl.textContent = '--:--:--';
+            }
         }
 
         // Slide Hadits / Nasehat Otomatis
