@@ -1,0 +1,33 @@
+{
+  "qris_url": "qris-rev.jpg",
+  "kajian_terdekat": {
+    "judul": "Kitab Aqidah Thahawiyah",
+    "tema": "Bersama Al-Ustadz Rahmat Nur Hidayat حَفِظَهُ الله",
+    "tanggal": "2026-12-24",
+    "jam": "18:30"
+  },
+  "live_kajian": {
+    "aktif": true,
+    "judul": "Live Kajian Masjid Jabal Rahmah",
+    "pemateri": "Tonton siaran langsung & arsip live di YouTube @mjr_mengaji",
+    "url": "https://www.youtube.com/@mjr_mengaji/streams"
+  },
+  "program_donasi": [
+    {
+      "judul": "Pengadaan Karpet Masjid",
+      "kategori": "Pengadaan Karpet",
+      "terkumpul": 19400000,
+      "target": 596400000,
+      "update": "23 Desember 2026",
+      "keterangan": "Pengembangan fasilitas ruang ibadah utama dan sarana pendukung jamaah."
+    },
+    {
+      "judul": "Pengadaan Kamera",
+      "kategori": "Pengadaan Media",
+      "terkumpul": 650000,
+      "target": 41800000,
+      "update": "23 Desember 2026",
+      "keterangan": "Pemenuhan kebutuhan media dalam mengembangkan dakwah."
+    }
+  ]
+}
