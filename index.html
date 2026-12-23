@@ -5,19 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Masjid Jabal Rahmah — Pusat Ibadah, Ilmu & Jamaah</title>
     <meta name="description" content="Website resmi Masjid Jabal Rahmah Batam. Informasi jadwal sholat harian, kajian rutin & tematik, serta transparansi infaq pembangunan.">
-
+    
     <!-- Favicon / Logo di Tab Browser -->
     <link rel="icon" type="image/jpeg" href="logo.jpg">
     <link rel="apple-touch-icon" href="logo.jpg">
-
+    
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-
+    
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-
+    
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -357,7 +357,7 @@
                 </div>
             </section>
 
-            <!-- 3. DUA HITUNG MUNDUR (WAKTU SHALAT & KAJIAN TERDEKAT) -->
+            <!-- 3. DUA HITUNG MUNDUR (WAKTU SHALAT & KAJIAN TERDEKAT + TOMBOL LIVE YOUTUBE) -->
             <section class="py-3">
                 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
@@ -384,13 +384,12 @@
                                 <h3 id="cd-kajian-title" class="text-lg font-bold text-slate-900 dark:text-white leading-snug group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">Memuat jadwal kajian...</h3>
                                 <p id="cd-kajian-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
                             </div>
-                            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-end justify-between gap-2">
+                            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-end justify-between gap-3">
                                 <div id="cd-kajian-timer" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">00:00:00</div>
                                 <a href="https://www.youtube.com/@mjr_mengaji/streams" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-600 text-white text-xs font-semibold hover:bg-red-500 transition-colors shrink-0">
                                     <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
                                     Live di YouTube
                                 </a>
-                                <span class="text-xs font-semibold text-amber-600 dark:text-amber-400 shrink-0 pb-1">Lihat Kajian →</span>
                             </div>
                         </div>
                     </div>
@@ -695,7 +694,7 @@
                 { id: 1, kategori: "Tahsin", judul: "Tahsin Al-Qur'an Karim", pemateri: "Al-Ustadz Abu Fawwaz حَفِظَهُ الله", waktu: "Setiap Senin Malam • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Pembelajaran untuk memperbaiki bacaan Al-Qur'an sesuai kaidah tajwid dan makharijul huruf." },
                 { id: 2, kategori: "Tahsin", judul: "Kelas Tahsin Private", pemateri: "Al-Ustadz Adam Ar-Rohily, S.Pd. حَفِظَهُ الله", waktu: "Setiap Senin Malam • Ba'da Maghrib", lokasi: "Ruang Kelas TPQ / Masjid Jabal Rahmah", deskripsi: "Bimbingan privat membaca Al-Qur'an dengan tartil sesuai kaidah tajwid dan makharijul huruf." },
                 { id: 3, kategori: "Rutin", judul: "Kitab Al Wajiz Fii Fiqhisunnah Wal Kitabil Aziz", pemateri: "Al-Ustadz M. Thoha Abu Salman, Lc. حَفِظَهُ الله", waktu: "Setiap Selasa Malam • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Kitab ringkasan fikih Islam yang membahas hukum-hukum ibadah dan muamalah berdasarkan Al-Qur'an dan As-Sunnah." },
-                { id: 4, kategori: "Rutin", judul: "Kitab Aqidah Thahawiyah", pemateri: "Al-Ustadz Rahmat Nur Hidayat حَفِظَهُ الله", waktu: "Setiap Rabu Malam • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Penjelasan pokok-pokok akidah Ahlus Sunnah wal Jama'ah berdasarkan kitab karya Imam Abu Ja'far Ath-Thahawi.", is_live: false, live_url: "" },
+                { id: 4, kategori: "Rutin", judul: "Kitab Aqidah Thahawiyah", pemateri: "Al-Ustadz Rahmat Nur Hidayat حَفِظَهُ الله", waktu: "Setiap Rabu Malam • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Penjelasan pokok-pokok akidah Ahlus Sunnah wal Jama'ah berdasarkan kitab karya Imam Abu Ja'far Ath-Thahawi.", is_live: true, live_url: "https://www.youtube.com/@mjr_mengaji/streams" },
                 { id: 5, kategori: "Rutin", judul: "Kitab Al-Ishbah Fii Bayan Manhaj Salafi Fii Tarbiyah wal Ishlah", pemateri: "Al-Ustadz Abu Nida, S.Pd.I. حَفِظَهُ الله", waktu: "Setiap Kamis Malam • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Pembahasan tentang manhaj Salaf dalam pendidikan, pembinaan, dan perbaikan umat." },
                 { id: 6, kategori: "Rutin", judul: "Khutbah dan Shalat Jum'at", pemateri: "Al-Ustadz Rahmat Nur Hidayat حَفِظَهُ الله", waktu: "Jum'at • Waktu Shalat Jum'at", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Pelaksanaan Khutbah dan Shalat Jum'at berjamaah di Masjid Jabal Rahmah." },
                 { id: 7, kategori: "Rutin", judul: "Kitab Suwar Min Hayati Tabi'in", pemateri: "Al-Ustadz Ahmad Wahib, M.A. حَفِظَهُ الله", waktu: "Setiap Jum'at Malam • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Kisah kehidupan para tabi'in yang penuh keteladanan, kesabaran, ketakwaan, dan pelajaran berharga." },
@@ -724,7 +723,7 @@
             ],
             sosial: {
                 instagram: "https://instagram.com/",
-                youtube: "https://youtube.com/",
+                youtube: "https://www.youtube.com/@mjr_mengaji/streams",
                 whatsapp: "https://wa.me/6281234567890"
             }
         };
