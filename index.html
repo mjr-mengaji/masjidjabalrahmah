@@ -1094,4 +1094,292 @@
             if (!list || !list.length || !contentEl) return;
 
             const item = list[index];
-            const pct = item.target > 0
+            const pct = item.target > 0 ? Math.min(100, Math.round((item.terkumpul / item.target) * 100)) : 0;
+
+            contentEl.style.opacity = '0';
+            setTimeout(() => {
+                contentEl.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-brand-500/20 text-brand-300 text-[11px] font-semibold">#${item.kategori}</span>
+                        <span class="text-[11px] text-slate-400">Update: ${item.update}</span>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-white mb-1">${item.judul}</h3>
+                    <p class="text-xs text-slate-300 mb-4 line-clamp-2">${item.keterangan}</p>
+                    <div class="flex items-end justify-between gap-4 mb-2.5">
+                        <div>
+                            <p class="text-[11px] text-slate-400 font-medium">Dana Terkumpul</p>
+                            <p class="text-xl sm:text-2xl font-extrabold text-white mt-0.5 tabular-nums">${formatRupiah(item.terkumpul)}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[11px] text-slate-400 font-medium">Target Kebutuhan</p>
+                            <p class="text-sm font-semibold text-slate-200 mt-0.5 tabular-nums">${formatRupiah(item.target)}</p>
+                        </div>
+                    </div>
+                    <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-brand-500 to-brand-400 rounded-full transition-all duration-700 ease-out" style="width: ${pct}%"></div>
+                    </div>
+                    <p class="text-xs text-brand-400 font-semibold mt-2 tabular-nums">${pct}% tercapai</p>
+                `;
+                contentEl.style.opacity = '1';
+            }, 150);
+
+            if (dotsEl) {
+                dotsEl.innerHTML = list.map((_, i) => `
+                    <button onclick="goToInfaqSlide(${i})" aria-label="Slide ${i + 1}" class="h-1.5 rounded-full transition-all duration-300 ${i === index ? 'w-6 bg-brand-400' : 'w-1.5 bg-white/30 hover:bg-white/50'}"></button>
+                `).join('');
+            }
+        }
+        function nextInfaqSlide() {
+            currentInfaqSlide = (currentInfaqSlide + 1) % SITE_CONFIG.program_donasi.length;
+            renderInfaqSlide(currentInfaqSlide);
+            resetInfaqTimer();
+        }
+        function prevInfaqSlide() {
+            currentInfaqSlide = (currentInfaqSlide - 1 + SITE_CONFIG.program_donasi.length) % SITE_CONFIG.program_donasi.length;
+            renderInfaqSlide(currentInfaqSlide);
+            resetInfaqTimer();
+        }
+        function goToInfaqSlide(index) {
+            currentInfaqSlide = index;
+            renderInfaqSlide(currentInfaqSlide);
+            resetInfaqTimer();
+        }
+        function resetInfaqTimer() {
+            clearInterval(infaqSlideTimer);
+            infaqSlideTimer = setInterval(() => {
+                currentInfaqSlide = (currentInfaqSlide + 1) % SITE_CONFIG.program_donasi.length;
+                renderInfaqSlide(currentInfaqSlide);
+            }, 5000);
+        }
+        function initInfaqSlider() {
+            renderInfaqSlide(0);
+            resetInfaqTimer();
+            const sliderEl = document.getElementById('infaq-slider');
+            if (sliderEl) {
+                sliderEl.addEventListener('mouseenter', () => clearInterval(infaqSlideTimer));
+                sliderEl.addEventListener('mouseleave', () => resetInfaqTimer());
+            }
+        }
+
+        // Render Kajian
+        function renderKajian(filter = 'Semua') {
+            const list = filter === 'Semua'
+                ? SITE_CONFIG.daftar_kajian
+                : SITE_CONFIG.daftar_kajian.filter(item => item.kategori === filter);
+
+            document.getElementById('kajian-grid').innerHTML = list.length
+                ? list.map((item, idx) => `
+                    <article style="animation-delay: ${idx * 45}ms" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 flex flex-col justify-between hover:border-brand-500/40 hover:shadow-md hover:-translate-y-1 transition-all duration-300 opacity-0 fade-in">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-4 ${
+                                item.kategori === 'Tematik' ? 'bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400' :
+                                item.kategori === 'Tahsin' ? 'bg-sky-50 dark:bg-sky-900/30 text-sky-700 dark:text-sky-400' :
+                                'bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-400'
+                            }">#${item.kategori}</span>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug mb-2">${item.judul}</h3>
+                            <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mb-4">${item.pemateri}</p>
+                            <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-6">
+                                <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <span>${item.waktu}</span>
+                            </div>
+                        </div>
+                        <button onclick="openKajianModal(${item.id})" class="w-full py-2.5 px-4 rounded-xl bg-surface dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-900 dark:hover:bg-brand-600 hover:text-white hover:border-slate-900 dark:hover:border-brand-600 active:scale-[0.98] transition-all duration-200">
+                            Lihat Detail
+                        </button>
+                    </article>
+                `).join('')
+                : `<p class="col-span-full text-center text-sm text-slate-500 dark:text-slate-400 py-8">Belum ada jadwal kajian di kategori ini.</p>`;
+        }
+
+        // Render Program Donasi
+        function renderDonasi() {
+            const container = document.getElementById('donasi-grid');
+            if (!container || !SITE_CONFIG.program_donasi) return;
+            container.innerHTML = SITE_CONFIG.program_donasi.map(item => {
+                const pct = item.target > 0 ? Math.min(100, Math.round((item.terkumpul / item.target) * 100)) : 0;
+                return `
+                    <article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 flex flex-col justify-between hover:border-brand-500/40 hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400">#${item.kategori}</span>
+                                <span class="text-[11px] text-slate-400">Update: ${item.update}</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">${item.judul}</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-6">${item.keterangan}</p>
+                        </div>
+                        <div>
+                            <div class="flex items-end justify-between text-xs mb-2">
+                                <span class="font-bold text-slate-900 dark:text-white tabular-nums">${formatRupiah(item.terkumpul)}</span>
+                                <span class="text-slate-400 tabular-nums">dari ${formatRupiah(item.target)}</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-brand-500 to-brand-400 rounded-full" style="width: ${pct}%"></div>
+                            </div>
+                            <div class="flex items-center justify-between mt-2.5">
+                                <span class="text-xs font-semibold text-brand-600 dark:text-brand-400 tabular-nums">${pct}% tercapai</span>
+                                <a href="#infaq" class="text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Salurkan →</a>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Render Dokumentasi (Auto-hide jika kosong)
+        function renderDokumentasi() {
+            const section = document.getElementById('dokumentasi');
+            const container = document.getElementById('dokumentasi-grid');
+            if (!container || !section) return;
+
+            const validItems = (SITE_CONFIG.dokumentasi || []).filter(
+                item => item.gambar && item.gambar.trim() !== ""
+            );
+            if (validItems.length === 0) {
+                section.classList.add('hidden');
+                return;
+            }
+            section.classList.remove('hidden');
+            container.innerHTML = validItems.map((item, idx) => `
+                <article onclick="openFotoModal(${idx})" class="cursor-pointer group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 overflow-hidden hover:border-brand-500/40 hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+                    <div class="aspect-video bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                        <img src="${item.gambar}" alt="${item.judul}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-5">
+                        <span class="text-[11px] font-semibold text-brand-600 dark:text-brand-400">${item.tanggal || ''}</span>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white mt-1 mb-1.5">${item.judul || 'Kegiatan Masjid'}</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2">${item.keterangan || ''}</p>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-slate-900', 'dark:bg-brand-600', 'text-white');
+                    b.classList.add('bg-white', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-700', 'text-slate-600', 'dark:text-slate-300');
+                });
+                btn.classList.add('bg-slate-900', 'dark:bg-brand-600', 'text-white');
+                btn.classList.remove('bg-white', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-700', 'text-slate-600', 'dark:text-slate-300');
+                renderKajian(btn.dataset.filter);
+            });
+        });
+
+        // Modals
+        function showModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            requestAnimationFrame(() => modal.classList.add('is-open'));
+            document.body.style.overflow = 'hidden';
+        }
+        function hideModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('is-open');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }, 220);
+        }
+        function openKajianModal(id) {
+            const item = SITE_CONFIG.daftar_kajian.find(k => k.id === id);
+            if (!item) return;
+            document.getElementById('modal-badge').textContent = `#${item.kategori}`;
+            document.getElementById('modal-title').textContent = item.judul;
+            document.getElementById('modal-speaker').textContent = item.pemateri;
+            document.getElementById('modal-time').textContent = item.waktu;
+            document.getElementById('modal-location').textContent = item.lokasi;
+            document.getElementById('modal-desc').textContent = item.deskripsi;
+            showModal('kajian-modal');
+        }
+        function closeKajianModal() { hideModal('kajian-modal'); }
+        function openQrisModal() { showModal('qris-modal'); }
+        function closeQrisModal() { hideModal('qris-modal'); }
+        function openFotoModal(idx) {
+            const validItems = (SITE_CONFIG.dokumentasi || []).filter(item => item.gambar && item.gambar.trim() !== "");
+            const item = validItems[idx];
+            if (!item) return;
+            document.getElementById('foto-modal-img').src = item.gambar;
+            document.getElementById('foto-modal-date').textContent = item.tanggal;
+            document.getElementById('foto-modal-title').textContent = item.judul;
+            document.getElementById('foto-modal-desc').textContent = item.keterangan;
+            showModal('foto-modal');
+        }
+        function closeFotoModal() { hideModal('foto-modal'); }
+
+        ['kajian-modal', 'qris-modal', 'foto-modal'].forEach(id => {
+            document.getElementById(id).addEventListener('click', (e) => {
+                if (e.target.id === id) hideModal(id);
+            });
+        });
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            menuIconOpen.classList.toggle('hidden', isHidden);
+            menuIconClose.classList.toggle('hidden', !isHidden);
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIconOpen.classList.remove('hidden');
+                menuIconClose.classList.add('hidden');
+            });
+        });
+
+        // Modern Clipboard API
+        let toastTimer;
+        function copyRekening() {
+            const nomor = SITE_CONFIG.rekening_infaq.nomor_rekening;
+            const showToast = () => {
+                const toast = document.getElementById('toast');
+                toast.classList.remove('opacity-0', 'translate-y-4');
+                toast.classList.add('opacity-100', 'translate-y-0');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                    toast.classList.add('opacity-0', 'translate-y-4');
+                }, 2500);
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(nomor).then(showToast).catch(() => fallbackCopy(nomor, showToast));
+            } else {
+                fallbackCopy(nomor, showToast);
+            }
+        }
+        function fallbackCopy(text, callback) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.focus();
+            temp.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(temp);
+            callback();
+        }
+
+        // Inisialisasi
+        applyConfig();
+        initHeroSky();
+        updateClockAndPrayers();
+        renderHadits(0);
+        resetHaditsTimer();
+        initInfaqSlider();
+        renderKajian('Semua');
+        renderDonasi();
+        renderDokumentasi();
+        observeReveals();
+        setInterval(updateClockAndPrayers, 1000);
+    </script>
+</body>
+</html>
