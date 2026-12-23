@@ -588,7 +588,17 @@
                 <p id="modal-location" class="text-slate-700 dark:text-slate-200"></p>
             </div>
             <p id="modal-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6"></p>
-            <button onclick="hideModal('kajian-modal')" class="w-full py-3 rounded-xl bg-slate-900 dark:bg-brand-600 text-white text-sm font-semibold hover:opacity-90">Tutup</button>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button id="modal-cal-btn" onclick="addKajianToCalendar()" class="flex-1 py-3 px-4 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-500 transition-colors flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    Simpan ke Kalender
+                </button>
+                <button onclick="hideModal('kajian-modal')" class="py-3 px-6 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    Tutup
+                </button>
+            </div>
         </div>
     </div>
 
@@ -651,7 +661,7 @@
                 { id: 1, kategori: "Tahsin", judul: "Tahsin Al-Qur'an Karim", pemateri: "Al-Ustadz Abu Fawwaz حَفِظَهُ الله", waktu: "Setiap Senin Malam • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Pembelajaran untuk memperbaiki bacaan Al-Qur'an sesuai kaidah tajwid dan makharijul huruf." },
                 { id: 2, kategori: "Tahsin", judul: "Kelas Tahsin Private", pemateri: "Al-Ustadz Adam Ar-Rohily, S.Pd. حَفِظَهُ الله", waktu: "Setiap Senin Malam • Ba'da Maghrib", lokasi: "Ruang Kelas TPQ / Masjid Jabal Rahmah", deskripsi: "Bimbingan privat membaca Al-Qur'an dengan tartil sesuai kaidah tajwid dan makharijul huruf." },
                 { id: 3, kategori: "Rutin", judul: "Kitab Al Wajiz Fii Fiqhisunnah Wal Kitabil Aziz", pemateri: "Al-Ustadz M. Thoha Abu Salman, Lc. حَفِظَهُ الله", waktu: "Setiap Selasa Malam • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Kitab ringkasan fikih Islam yang membahas hukum-hukum ibadah dan muamalah berdasarkan Al-Qur'an dan As-Sunnah." },
-                { id: 4, kategori: "Rutin", judul: "Kitab Aqidah Thahawiyah", pemateri: "Al-Ustadz Rahmat Nur Hidayat حَفِظَهُ الله", waktu: "Setiap Rabu Malam • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Penjelasan pokok-pokok akidah Ahlus Sunnah wal Jama'ah berdasarkan kitab karya Imam Abu Ja'far Ath-Thahawi." },
+                { id: 4, kategori: "Rutin", judul: "Kitab Aqidah Thahawiyah", pemateri: "Al-Ustadz Rahmat Nur Hidayat حَفِظَهُ الله", waktu: "Setiap Rabu Malam • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Penjelasan pokok-pokok akidah Ahlus Sunnah wal Jama'ah berdasarkan kitab karya Imam Abu Ja'far Ath-Thahawi.", is_live: false, live_url: "" },
                 { id: 5, kategori: "Rutin", judul: "Kitab Al-Ishbah Fii Bayan Manhaj Salafi Fii Tarbiyah wal Ishlah", pemateri: "Al-Ustadz Abu Nida, S.Pd.I. حَفِظَهُ الله", waktu: "Setiap Kamis Malam • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Pembahasan tentang manhaj Salaf dalam pendidikan, pembinaan, dan perbaikan umat." },
                 { id: 6, kategori: "Rutin", judul: "Khutbah dan Shalat Jum'at", pemateri: "Al-Ustadz Rahmat Nur Hidayat حَفِظَهُ الله", waktu: "Jum'at • Waktu Shalat Jum'at", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Pelaksanaan Khutbah dan Shalat Jum'at berjamaah di Masjid Jabal Rahmah." },
                 { id: 7, kategori: "Rutin", judul: "Kitab Suwar Min Hayati Tabi'in", pemateri: "Al-Ustadz Ahmad Wahib, M.A. حَفِظَهُ الله", waktu: "Setiap Jum'at Malam • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Kisah kehidupan para tabi'in yang penuh keteladanan, kesabaran, ketakwaan, dan pelajaran berharga." },
@@ -790,7 +800,6 @@
                 `;
             }).join('');
 
-            // Hitung mundur murni ke waktu shalat berikutnya (atau Subuh besok)
             const nextPrayer = SITE_CONFIG.jadwal_sholat[nextIdx];
             const [nh, nm] = nextPrayer.jam.split(':').map(Number);
             let targetSec = nh * 3600 + nm * 60;
@@ -823,17 +832,26 @@
             `).join('');
         }
 
-        // Kajian Full Page
+        // Kajian Full Page + Lencana Sedang Live
         function renderKajian(filter = 'Semua') {
             const list = filter === 'Semua' ? SITE_CONFIG.daftar_kajian : SITE_CONFIG.daftar_kajian.filter(i => i.kategori === filter);
             document.getElementById('kajian-grid').innerHTML = list.map(item => `
                 <article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 flex flex-col justify-between hover:border-brand-500/40 hover:shadow-md transition-all">
                     <div>
-                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold mb-3 ${
-                            item.kategori === 'Tematik' ? 'bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400' :
-                            item.kategori === 'Tahsin' ? 'bg-sky-50 dark:bg-sky-900/30 text-sky-700 dark:text-sky-400' :
-                            'bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-400'
-                        }">#${item.kategori}</span>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
+                                item.kategori === 'Tematik' ? 'bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400' :
+                                item.kategori === 'Tahsin' ? 'bg-sky-50 dark:bg-sky-900/30 text-sky-700 dark:text-sky-400' :
+                                'bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-400'
+                            }">#${item.kategori}</span>
+
+                            ${item.is_live && item.live_url ? `
+                                <a href="${item.live_url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-500/15 text-red-600 dark:text-red-400 text-[11px] font-bold hover:bg-red-600 hover:text-white transition-colors">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+                                    Sedang Live
+                                </a>
+                            ` : ''}
+                        </div>
                         <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug mb-1.5">${item.judul}</h3>
                         <p class="text-xs font-medium text-slate-600 dark:text-slate-300 mb-3">${item.pemateri}</p>
                         <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-4">🕒 ${item.waktu}</p>
@@ -952,7 +970,8 @@
             document.getElementById('dokumentasi-grid').innerHTML = SITE_CONFIG.dokumentasi.map(dokFullCardHtml).join('');
         }
 
-        // Modals
+        // Modals + Simpan ke Google Calendar
+        let activeKajianItem = null;
         function showModal(id) {
             const m = document.getElementById(id);
             m.classList.remove('hidden'); m.classList.add('flex');
@@ -967,6 +986,7 @@
         function openKajianModal(id) {
             const item = SITE_CONFIG.daftar_kajian.find(k => k.id === id);
             if (!item) return;
+            activeKajianItem = item;
             document.getElementById('modal-badge').textContent = `#${item.kategori}`;
             document.getElementById('modal-title').textContent = item.judul;
             document.getElementById('modal-speaker').textContent = item.pemateri;
@@ -974,6 +994,15 @@
             document.getElementById('modal-location').textContent = `📍 ${item.lokasi}`;
             document.getElementById('modal-desc').textContent = item.deskripsi;
             showModal('kajian-modal');
+        }
+        function addKajianToCalendar() {
+            if (!activeKajianItem) return;
+            const item = activeKajianItem;
+            const title = encodeURIComponent(`${item.judul} — ${item.pemateri}`);
+            const details = encodeURIComponent(`${item.deskripsi}\n\nJadwal: ${item.waktu}`);
+            const location = encodeURIComponent(item.lokasi || SITE_CONFIG.nama_masjid);
+            const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&details=${details}&location=${location}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
         }
         function openQrisModal() { showModal('qris-modal'); }
         function openFotoModal(idx) {
