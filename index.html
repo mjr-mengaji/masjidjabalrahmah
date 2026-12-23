@@ -5,19 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Masjid Jabal Rahmah — Pusat Ibadah, Ilmu & Jamaah</title>
     <meta name="description" content="Website resmi Masjid Jabal Rahmah Batam. Informasi jadwal sholat harian, kajian rutin & tematik, serta transparansi infaq pembangunan.">
-    
-    <!-- Favicon / Logo di Tab Browser -->
+
+    <!-- Open Graph / Pratinjau WhatsApp & Media Sosial -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://masjidjabalrahmah.vercel.app/">
+    <meta property="og:title" content="Masjid Jabal Rahmah — Pusat Ibadah, Ilmu & Jamaah">
+    <meta property="og:description" content="Informasi jadwal sholat harian, kajian rutin & tematik, dokumentasi kegiatan, serta transparansi infaq Masjid Jabal Rahmah Batam.">
+    <meta property="og:image" content="https://masjidjabalrahmah.vercel.app/logo.jpg">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/jpeg" href="logo.jpg">
-    <link rel="apple-touch-icon" href="logo.jpg">
-    
+
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-    
+
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -54,7 +59,7 @@
             color: #F8FAFC;
         }
 
-        /* Scroll Progress Bar */
+        /* 1. Scroll Progress Bar */
         #scroll-progress {
             position: fixed;
             top: 0;
@@ -67,29 +72,46 @@
             pointer-events: none;
         }
 
-        /* --- HERO DINAMIS (PAGI / SIANG / SORE / MALAM) --- */
-        .hero-card {
+        /* 2. Hero Entrance */
+        @keyframes heroUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+        }
+        .hero-animate {
+            opacity: 0;
+            animation: heroUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .hero-delay-1 { animation-delay: 0.1s; }
+        .hero-delay-2 { animation-delay: 0.22s; }
+        .hero-delay-3 { animation-delay: 0.34s; }
+        .hero-delay-4 { animation-delay: 0.46s; }
+        .float-ornament {
+            animation: floatSlow 9s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        /* 3. Animasi Langit Hero Dinamis (Lebih Hidup & Rapi di HP) */
+        .hero-sky-card {
             position: relative;
             overflow: hidden;
             transition: background 1.2s ease;
         }
-        .hero-card.pagi {
-            background: linear-gradient(125deg, #064e3b 0%, #0d9488 55%, #f59e0b 120%);
+        .hero-sky-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: linear-gradient(90deg, rgba(2, 6, 23, 0.82) 0%, rgba(2, 6, 23, 0.45) 55%, rgba(2, 6, 23, 0.1) 100%);
+            pointer-events: none;
         }
-        .hero-card.siang {
-            background: linear-gradient(125deg, #065f46 0%, #0f766e 45%, #0284c7 110%);
-        }
-        .hero-card.sore {
-            background: linear-gradient(125deg, #062820 0%, #115e59 42%, #c2410c 85%, #f59e0b 115%);
-        }
-        .hero-card.malam {
-            background: linear-gradient(125deg, #043227 0%, #03191b 55%, #030912 100%);
-        }
-
-        .hero-card .accent-word { color: #34d399; }
-        .hero-card.pagi .accent-word,
-        .hero-card.siang .accent-word { color: #6ee7b7; }
-        .hero-card.sore .accent-word { color: #fdba74; }
+        .hero-sky-card.pagi  { background: linear-gradient(125deg, #064e3b 0%, #0d9488 58%, #f59e0b 125%); }
+        .hero-sky-card.siang { background: linear-gradient(125deg, #065f46 0%, #0f766e 48%, #0284c7 115%); }
+        .hero-sky-card.sore  { background: linear-gradient(125deg, #062820 0%, #115e59 42%, #c2410c 85%, #f59e0b 115%); }
+        .hero-sky-card.malam { background: linear-gradient(125deg, #043227 0%, #03191b 55%, #030912 100%); }
 
         .sky-layer {
             position: absolute;
@@ -98,582 +120,686 @@
             pointer-events: none;
             overflow: hidden;
         }
-
-        .dome {
+        .sky-dome {
             position: absolute;
-            right: 12%;
+            right: 8%;
             bottom: -35px;
             width: 240px;
             height: 210px;
-            background: rgba(0, 0, 0, 0.22);
+            background: rgba(0, 0, 0, 0.25);
             border-radius: 50% 50% 0 0 / 70% 70% 0 0;
-            transition: background 1.2s ease;
+            transition: background 1.2s ease, opacity 0.6s ease;
         }
-        .hero-card.sore .dome { background: rgba(15, 10, 8, 0.45); }
+        .hero-sky-card.sore .sky-dome { background: rgba(15, 10, 8, 0.45); }
 
-        .geo-star {
+        .sky-sun {
             position: absolute;
-            right: 44px;
-            top: 40px;
-            width: 100px;
-            height: 100px;
-            opacity: 0.22;
-            animation: spinSlow 45s linear infinite;
-        }
-        @keyframes spinSlow { to { transform: rotate(360deg); } }
-
-        .sun {
-            position: absolute;
-            width: 110px;
-            height: 110px;
+            width: 112px;
+            height: 112px;
             border-radius: 50%;
             background: radial-gradient(circle, #fef08a 0%, #f59e0b 65%, rgba(245, 158, 11, 0) 100%);
             box-shadow: 0 0 80px 25px rgba(251, 191, 36, 0.45);
             opacity: 0;
-            transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 1s ease, top 1.2s ease, right 1.2s ease;
+            will-change: transform;
         }
-        .hero-card.pagi .sun { opacity: 1; right: 12%; top: 38%; transform: scale(0.95); }
-        .hero-card.siang .sun { opacity: 1; right: 14%; top: 12%; transform: scale(1.1); animation: pulseGlow 4s ease-in-out infinite alternate; }
-        .hero-card.sore .sun {
-            opacity: 1; right: 19%; top: 56%; transform: scale(1.15);
+        .hero-sky-card.pagi .sky-sun {
+            opacity: 1; right: 10%; top: 30%;
+            animation: sunRiseFloat 6s ease-in-out infinite alternate;
+        }
+        .hero-sky-card.siang .sky-sun {
+            opacity: 1; right: 12%; top: 10%;
+            animation: sunPulseFloat 5s ease-in-out infinite alternate;
+        }
+        .hero-sky-card.sore .sky-sun {
+            opacity: 1; right: 14%; top: 52%;
             background: radial-gradient(circle, #fed7aa 0%, #ea580c 60%, rgba(234, 88, 12, 0) 100%);
-            box-shadow: 0 0 90px 30px rgba(234, 88, 12, 0.55);
+            box-shadow: 0 0 95px 32px rgba(234, 88, 12, 0.55);
+            animation: sunsetSink 8s ease-in-out infinite alternate;
         }
-        @keyframes pulseGlow {
-            from { box-shadow: 0 0 70px 20px rgba(251, 191, 36, 0.4); }
-            to   { box-shadow: 0 0 100px 35px rgba(253, 224, 71, 0.55); }
+        @keyframes sunRiseFloat {
+            0%   { transform: translateY(12px) scale(0.92); box-shadow: 0 0 60px 18px rgba(251, 191, 36, 0.35); }
+            100% { transform: translateY(-10px) scale(1.02); box-shadow: 0 0 95px 30px rgba(253, 224, 71, 0.55); }
+        }
+        @keyframes sunPulseFloat {
+            0%   { transform: translateY(0) scale(1.02); box-shadow: 0 0 70px 22px rgba(251, 191, 36, 0.4); }
+            100% { transform: translateY(-12px) scale(1.12); box-shadow: 0 0 110px 40px rgba(253, 224, 71, 0.6); }
+        }
+        @keyframes sunsetSink {
+            0%   { transform: translateY(-8px) scale(1.08); opacity: 0.95; }
+            100% { transform: translateY(18px) scale(1.18); opacity: 0.85; }
         }
 
-        .moon {
+        .sky-moon {
             position: absolute;
-            right: 15%;
-            top: 16%;
-            width: 72px;
-            height: 72px;
+            right: 12%;
+            top: 14%;
+            width: 76px;
+            height: 76px;
             border-radius: 50%;
-            box-shadow: -16px 9px 0 0 #e2e8f0;
+            box-shadow: -18px 10px 0 0 #e2e8f0;
             filter: drop-shadow(0 0 18px rgba(226, 232, 240, 0.55));
             opacity: 0;
-            transform: translateY(20px) rotate(-15deg);
-            transition: all 1.2s ease;
+            transition: opacity 1s ease;
+            will-change: transform;
         }
-        .hero-card.malam .moon { opacity: 1; transform: translateY(0) rotate(-15deg); }
+        .hero-sky-card.malam .sky-moon {
+            opacity: 1;
+            animation: moonFloat 7s ease-in-out infinite alternate;
+        }
+        @keyframes moonFloat {
+            0%   { transform: translateY(0px) rotate(-18deg); }
+            100% { transform: translateY(-12px) rotate(-10deg); }
+        }
 
-        .star {
+        .sky-star {
             position: absolute;
             background: #fff;
             border-radius: 50%;
             opacity: 0;
             transition: opacity 1s ease;
         }
-        .hero-card.malam .star { animation: twinkle 3s ease-in-out infinite alternate; }
-        @keyframes twinkle {
-            0% { opacity: 0.2; transform: scale(0.8); }
-            100% { opacity: 0.95; transform: scale(1.2); }
+        .hero-sky-card.malam .sky-star {
+            animation: skyTwinkle 2.6s ease-in-out infinite alternate;
+        }
+        @keyframes skyTwinkle {
+            0%   { opacity: 0.15; transform: scale(0.75); }
+            100% { opacity: 0.95; transform: scale(1.3); }
         }
 
-        .cloud {
+        .sky-cloud {
             position: absolute;
-            background: rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.16);
             border-radius: 999px;
             filter: blur(2px);
             opacity: 0;
             transition: opacity 1s ease;
+            will-change: transform;
         }
-        .hero-card.pagi .cloud,
-        .hero-card.siang .cloud,
-        .hero-card.sore .cloud {
+        .hero-sky-card.pagi .sky-cloud,
+        .hero-sky-card.siang .sky-cloud,
+        .hero-sky-card.sore .sky-cloud {
             opacity: 1;
-            animation: drift 18s ease-in-out infinite alternate;
+            animation: skyGlide 20s linear infinite;
         }
-        @keyframes drift {
-            from { transform: translateX(0); }
-            to   { transform: translateX(-35px); }
+        @keyframes skyGlide {
+            0%   { transform: translateX(40px); opacity: 0; }
+            15%  { opacity: 0.85; }
+            85%  { opacity: 0.85; }
+            100% { transform: translateX(-180px); opacity: 0; }
         }
 
-        /* Page & UI Animations */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        /* Perbaikan Khusus HP (Mobile) agar tidak menimpa teks */
+        @media (max-width: 640px) {
+            .hero-sky-card::after {
+                background: linear-gradient(180deg, rgba(2, 6, 23, 0.15) 0%, rgba(2, 6, 23, 0.65) 45%, rgba(2, 6, 23, 0.92) 100%);
+            }
+            .sky-sun {
+                width: 72px;
+                height: 72px;
+            }
+            .hero-sky-card.pagi .sky-sun,
+            .hero-sky-card.siang .sky-sun,
+            .hero-sky-card.sore .sky-sun {
+                right: 18px !important;
+                top: 18px !important;
+            }
+            .sky-moon {
+                width: 52px;
+                height: 52px;
+                right: 22px !important;
+                top: 20px !important;
+                box-shadow: -13px 7px 0 0 #e2e8f0;
+            }
+            .sky-dome {
+                width: 150px;
+                height: 120px;
+                right: -20px;
+                bottom: -25px;
+                opacity: 0.35;
+            }
+            .sky-cloud {
+                transform: scale(0.75);
+                top: 16% !important;
+            }
         }
+
+        /* 4. Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 5. Pulse Glow untuk Waktu Sholat Aktif */
         @keyframes activePulse {
             0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35); }
-            50% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+            50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
         }
-        .fade-in { animation: fadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-        .prayer-active-pulse { animation: activePulse 2.8s ease-in-out infinite; }
+        .prayer-active-pulse {
+            animation: activePulse 2.8s ease-in-out infinite;
+        }
 
-        /* Modal */
+        /* 6. Transisi Modal & Filter */
+        .fade-in {
+            animation: fadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
         .modal-backdrop {
             background-color: rgba(15, 23, 42, 0.6);
             backdrop-filter: blur(5px);
             opacity: 0;
-            transition: opacity 0.22s ease;
+            transition: opacity 0.25s ease;
         }
         .modal-backdrop.is-open { opacity: 1; }
         .modal-panel {
-            transform: scale(0.95) translateY(8px);
+            transform: scale(0.95) translateY(10px);
             opacity: 0;
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
         }
         .modal-backdrop.is-open .modal-panel {
             transform: scale(1) translateY(0);
             opacity: 1;
         }
 
-        .nav-link-active {
-            color: #059669 !important;
-            font-weight: 700 !important;
-        }
-        html.dark .nav-link-active {
-            color: #34d399 !important;
-        }
-
-        @media (max-width: 720px) {
-            .dome, .geo-star { opacity: 0.12; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            .reveal, .hero-animate {
+                opacity: 1 !important;
+                transform: none !important;
+            }
         }
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-brand-100 selection:text-brand-900 bg-surface text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
 
+    <!-- Scroll Progress Bar -->
     <div id="scroll-progress" aria-hidden="true"></div>
 
     <!-- ==========================================================
-         HEADER STICKY
+         1. HEADER STICKY
          ========================================================== -->
-    <header id="site-header" class="sticky top-0 z-40 w-full bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800 transition-all">
+    <header class="sticky top-0 z-40 w-full bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800 transition-all duration-300" id="site-header">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 md:h-20">
-                <button onclick="switchPage('beranda')" class="flex items-center gap-3 group min-w-0 text-left">
-                    <div id="header-logo-container" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-center overflow-hidden border border-slate-200/50 dark:border-slate-700 shrink-0">
-                        <svg class="w-5 h-5 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 3L4 9v12h16V9l-8-6z"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/>
+                <a href="#beranda" class="flex items-center gap-3 group min-w-0">
+                    <div id="header-logo-container" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-center overflow-hidden border border-slate-200/50 dark:border-slate-700 transition-transform duration-300 group-hover:scale-105 shrink-0">
+                        <svg class="w-5 h-5 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3L4 9v12h16V9l-8-6z"/>
+                            <path d="M9 21v-6a3 3 0 0 1 6 0v6"/>
                         </svg>
                     </div>
                     <div class="flex flex-col min-w-0">
                         <span id="site-name-header" class="font-bold text-slate-900 dark:text-white text-sm sm:text-base leading-tight tracking-tight truncate">Masjid Jabal Rahmah</span>
                         <span id="site-tagline-header" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-tight truncate">Bengkong Nusantara, Batam</span>
                     </div>
-                </button>
+                </a>
 
                 <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
-                    <button data-nav="beranda" onclick="switchPage('beranda')" class="nav-btn hover:text-slate-900 dark:hover:text-white transition-colors">Beranda</button>
-                    <button data-nav="kajian" onclick="switchPage('kajian')" class="nav-btn hover:text-slate-900 dark:hover:text-white transition-colors">Kajian</button>
-                    <button data-nav="donasi" onclick="switchPage('donasi')" class="nav-btn hover:text-slate-900 dark:hover:text-white transition-colors">Donasi</button>
-                    <button data-nav="dokumentasi" onclick="switchPage('dokumentasi')" class="nav-btn hover:text-slate-900 dark:hover:text-white transition-colors">Dokumentasi</button>
+                    <a href="#beranda" class="hover:text-slate-900 dark:hover:text-white transition-colors">Beranda</a>
+                    <a href="#jadwal" class="hover:text-slate-900 dark:hover:text-white transition-colors">Jadwal Sholat</a>
+                    <a href="#kajian" class="hover:text-slate-900 dark:hover:text-white transition-colors">Kajian</a>
+                    <a href="#program-donasi" class="hover:text-slate-900 dark:hover:text-white transition-colors">Donasi</a>
+                    <a href="#dokumentasi" class="hover:text-slate-900 dark:hover:text-white transition-colors">Dokumentasi</a>
                     <a href="#kontak" class="hover:text-slate-900 dark:hover:text-white transition-colors">Kontak</a>
                 </nav>
 
                 <div class="flex items-center gap-2.5 shrink-0">
-                    <button id="theme-toggle" onclick="toggleTheme()" class="p-2 rounded-full border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Ganti Mode Gelap/Terang">
-                        <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <button id="theme-toggle" onclick="toggleTheme()" class="p-2 rounded-full border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Ganti Mode Gelap/Terang" title="Ganti Mode Gelap/Terang">
+                        <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
                         </svg>
-                        <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <circle cx="12" cy="12" r="5"/>
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
                         </svg>
                     </button>
-                    <button onclick="switchPage('donasi')" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 dark:bg-brand-600 rounded-full hover:bg-brand-600 dark:hover:bg-brand-500 transition-all shadow-sm">
+                    <a href="#infaq" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 dark:bg-brand-600 rounded-full hover:bg-brand-600 dark:hover:bg-brand-500 hover:-translate-y-0.5 transition-all duration-200 shadow-sm">
                         Infaq
-                    </button>
-                    <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" class="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </a>
+                    <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" class="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-5 space-y-1 shadow-sm">
-            <button onclick="switchPage('beranda'); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Beranda</button>
-            <button onclick="switchPage('kajian'); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Jadwal Kajian</button>
-            <button onclick="switchPage('donasi'); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Infaq & Donasi</button>
-            <button onclick="switchPage('dokumentasi'); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Dokumentasi</button>
-            <a href="#kontak" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Kontak</a>
+        <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-5 space-y-1 shadow-sm fade-in">
+            <a href="#beranda" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Beranda</a>
+            <a href="#jadwal" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Jadwal Sholat</a>
+            <a href="#kajian" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Jadwal Kajian</a>
+            <a href="#program-donasi" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Update Donasi</a>
+            <a href="#dokumentasi" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Dokumentasi</a>
+            <a href="#kontak" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Kontak</a>
+            <div class="pt-2">
+                <a href="#infaq" class="mobile-link flex items-center justify-center w-full px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 dark:bg-brand-600 rounded-full hover:bg-brand-600 dark:hover:bg-brand-500 transition-colors">
+                    Salurkan Infaq
+                </a>
+            </div>
         </div>
     </header>
 
-    <main class="min-h-[70vh]">
+    <main>
         <!-- ==========================================================
-             VIEW 1: BERANDA (COVER MAJALAH — KOTAK LANGSUNG BISA DIKLIK)
+             2. HERO SECTION DENGAN ANIMASI LANGIT DINAMIS
              ========================================================== -->
-        <div id="page-beranda" class="page-view fade-in">
-            <!-- 1. BANNER HERO DENGAN ANIMASI LANGIT DINAMIS -->
-            <section class="pt-6 pb-5 md:pt-9 md:pb-6">
-                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div id="heroCard" class="hero-card malam rounded-[2rem] border border-slate-200/40 dark:border-slate-800 shadow-sm min-h-[340px] sm:min-h-[400px] flex items-center p-7 sm:p-11 md:p-14 text-white">
-                        <div class="sky-layer" id="skyLayer">
-                            <div class="sun"></div>
-                            <div class="moon"></div>
-                            <div class="cloud" style="width:160px;height:36px;right:8%;top:28%;"></div>
-                            <div class="cloud" style="width:110px;height:26px;right:24%;top:42%;animation-delay:-6s;"></div>
-                            <div class="dome"></div>
-                            <svg class="geo-star" viewBox="0 0 100 100" fill="none" stroke="#6ee7b7" stroke-width="2">
-                                <rect x="20" y="20" width="60" height="60" />
-                                <rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)" />
-                                <circle cx="50" cy="50" r="14" />
+        <section id="beranda" class="pt-6 pb-8 md:pt-10 md:pb-12">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div id="hero-sky-card" class="hero-sky-card pagi rounded-[2rem] border border-slate-200/60 dark:border-slate-800 shadow-sm min-h-[380px] sm:min-h-[440px] flex items-end">
+                    <!-- Opsional Foto Banner jika diisi -->
+                    <img id="hero-banner-img" src="" alt="Banner Masjid Jabal Rahmah" class="hidden absolute inset-0 w-full h-full object-cover opacity-50 z-0">
+
+                    <!-- Lapisan Animasi Langit -->
+                    <div id="sky-layer" class="sky-layer" aria-hidden="true">
+                        <div class="sky-sun"></div>
+                        <div class="sky-moon"></div>
+                        <div class="sky-dome"></div>
+                        <div class="sky-cloud" style="width: 110px; height: 32px; top: 22%; right: 20%; animation-duration: 22s;"></div>
+                        <div class="sky-cloud" style="width: 150px; height: 38px; top: 38%; right: 5%; animation-duration: 28s; animation-delay: -6s;"></div>
+                        <div class="sky-cloud" style="width: 90px; height: 26px; top: 15%; right: 42%; animation-duration: 18s; animation-delay: -10s;"></div>
+                    </div>
+
+                    <div class="relative z-10 p-6 sm:p-10 md:p-12 max-w-2xl text-white">
+                        <div class="hero-animate hero-delay-1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/15 mb-5">
+                            <span class="w-2 h-2 rounded-full bg-brand-400 animate-pulse"></span>
+                            <span class="text-[11px] sm:text-xs font-semibold tracking-wide">Assalamu’alaikum Warahmatullahi Wabarakatuh</span>
+                        </div>
+
+                        <h1 class="hero-animate hero-delay-2 text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.15] mb-4">
+                            Bertumbuh Bersama <span class="text-brand-400">Ilmu, Ibadah</span> & Jamaah
+                        </h1>
+
+                        <p class="hero-animate hero-delay-3 text-sm sm:text-base text-slate-200 leading-relaxed mb-7 max-w-xl">
+                            Ruang ibadah yang tenang dan nyaman, pusat kajian ilmu yang menyejukkan, serta wadah kepedulian sosial untuk masyarakat sekitar.
+                        </p>
+
+                        <div class="hero-animate hero-delay-4 flex flex-wrap items-center gap-3">
+                            <a href="#kajian" class="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-slate-900 bg-white rounded-full hover:bg-brand-50 hover:-translate-y-0.5 transition-all duration-200 shadow-sm">
+                                Jadwal Kajian
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                                </svg>
+                            </a>
+                            <a href="#infaq" class="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-brand-600 rounded-full hover:bg-brand-500 hover:-translate-y-0.5 transition-all duration-200 shadow-sm">
+                                Salurkan Infaq
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Widget Jadwal Sholat Otomatis + Hitung Mundur -->
+        <section id="jadwal" class="py-4 md:py-6">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+                <div class="reveal bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-8 shadow-sm transition-colors duration-300">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Jadwal Sholat Hari Ini</h2>
+                            <p id="current-date-label" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Memuat tanggal...</p>
+                        </div>
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-xs font-semibold w-fit">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
+                            <span id="live-clock">--:-- WIB</span>
                         </div>
+                    </div>
 
-                        <div class="relative z-10 max-w-xl">
-                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/15 text-[11px] sm:text-xs font-semibold mb-5">
-                                <span class="w-2 h-2 rounded-full bg-brand-400 animate-pulse"></span>
-                                Assalamu’alaikum Warahmatullahi Wabarakatuh
-                            </span>
-                            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.12] mb-4">
-                                Bertumbuh Bersama <span class="accent-word">Ilmu, Ibadah</span> & Jamaah
-                            </h1>
-                            <p class="text-xs sm:text-sm text-white/85 leading-relaxed mb-7 max-w-md">
-                                Ruang ibadah yang tenang dan nyaman, pusat kajian ilmu, serta wadah kepedulian sosial masyarakat.
-                            </p>
-                            <div class="flex flex-wrap items-center gap-3">
-                                <button onclick="switchPage('kajian')" class="px-5 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 bg-white rounded-full hover:bg-brand-50 transition-all shadow-sm">
-                                    Jadwal Kajian
-                                </button>
-                                <button onclick="switchPage('donasi')" class="px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-brand-600 rounded-full hover:bg-brand-500 transition-all shadow-sm">
-                                    Salurkan Infaq
-                                </button>
+                    <div id="prayer-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
+                        <!-- Di-render otomatis via JS -->
+                    </div>
+
+                    <!-- Hitung Mundur Otomatis (Shalat -> Kajian Terdekat) -->
+                    <div id="countdown-box" class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span id="countdown-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-semibold mb-1.5">Menuju Waktu Sholat</span>
+                            <h3 id="countdown-title" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Memuat...</h3>
+                            <p id="countdown-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+                        </div>
+                        <div class="flex items-center gap-2 tabular-nums">
+                            <div class="bg-surface dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 rounded-xl px-3.5 py-2 text-center min-w-[60px]">
+                                <span id="cd-hours" class="block text-lg sm:text-xl font-extrabold text-brand-600 dark:text-brand-400">00</span>
+                                <span class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Jam</span>
+                            </div>
+                            <span class="font-bold text-slate-300 dark:text-slate-600">:</span>
+                            <div class="bg-surface dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 rounded-xl px-3.5 py-2 text-center min-w-[60px]">
+                                <span id="cd-minutes" class="block text-lg sm:text-xl font-extrabold text-brand-600 dark:text-brand-400">00</span>
+                                <span class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Menit</span>
+                            </div>
+                            <span class="font-bold text-slate-300 dark:text-slate-600">:</span>
+                            <div class="bg-surface dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 rounded-xl px-3.5 py-2 text-center min-w-[60px]">
+                                <span id="cd-seconds" class="block text-lg sm:text-xl font-extrabold text-brand-600 dark:text-brand-400">00</span>
+                                <span class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Detik</span>
                             </div>
                         </div>
                     </div>
                 </div>
-            </section>
 
-            <!-- 2. JADWAL SHALAT HARI INI -->
-            <section class="py-3">
-                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                <!-- Slide Hadits / Reminder Otomatis -->
+                <div id="hadits-section" class="reveal bg-gradient-to-r from-brand-50 to-emerald-50/40 dark:from-slate-900 dark:to-slate-900/90 rounded-3xl border border-brand-200/60 dark:border-slate-800 p-6 sm:p-8 text-center">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-[11px] font-semibold mb-4 shadow-sm">Reminder Hari Ini</span>
+                    <div id="hadits-content" class="transition-opacity duration-500 min-h-[76px] flex flex-col justify-center items-center max-w-2xl mx-auto">
+                        <p id="hadits-text" class="text-sm sm:text-base font-medium text-slate-800 dark:text-slate-200 italic leading-relaxed">...</p>
+                        <span id="hadits-source" class="text-xs font-bold text-brand-700 dark:text-brand-400 mt-3">...</span>
+                    </div>
+                    <div id="hadits-dots" class="flex items-center justify-center gap-2 mt-5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             3. BAGIAN JADWAL KAJIAN
+             ========================================================== -->
+        <section id="kajian" class="py-16 md:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-xs font-semibold mb-3">#Kajian</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Agenda & Jadwal Kajian</h2>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2 max-w-xl">Ikuti majelis ilmu bersama para asatidzah untuk menambah pemahaman agama dan mempererat ukhuwah.</p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2" id="kajian-filters">
+                        <button data-filter="Semua" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-900 dark:bg-brand-600 text-white transition-all duration-200">Semua</button>
+                        <button data-filter="Rutin" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600 transition-all duration-200">Rutin</button>
+                        <button data-filter="Tematik" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600 transition-all duration-200">Tematik</button>
+                        <button data-filter="Tahsin" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600 transition-all duration-200">Tahsin</button>
+                    </div>
+                </div>
+
+                <div id="kajian-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Di-render otomatis via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             4. BAGIAN INFAQ & DONASI UTAMA
+             ========================================================== -->
+        <section id="infaq" class="py-10 md:py-14">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal bg-slate-900 dark:bg-slate-900/90 dark:border dark:border-slate-800 rounded-[2rem] p-7 sm:p-10 md:p-12 text-white relative overflow-hidden">
+                    <div class="absolute -top-24 -right-24 w-72 h-72 bg-brand-500/20 rounded-full blur-3xl pointer-events-none float-ornament"></div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+                        <div class="lg:col-span-7 space-y-6">
                             <div>
-                                <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Jadwal Sholat Hari Ini</h2>
-                                <p id="current-date-label" class="text-xs text-slate-500 dark:text-slate-400">Memuat tanggal...</p>
+                                <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-brand-100 text-xs font-semibold mb-4">#Infaq & Pembangunan</span>
+                                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-3">Mari Berkontribusi Membangun Rumah Allah</h2>
+                                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                    Setiap rupiah yang Anda infaqkan dikelola secara transparan untuk pengembangan fasilitas ibadah, area wudhu, dan pendidikan Al-Quran.
+                                </p>
                             </div>
-                            <span id="live-clock" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-xs font-semibold w-fit">--:--:-- WIB</span>
-                        </div>
-                        <div id="prayer-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
-                    </div>
-                </div>
-            </section>
 
-            <!-- 3. DUA HITUNG MUNDUR (WAKTU SHALAT & KAJIAN TERDEKAT + TOMBOL LIVE YOUTUBE) -->
-            <section class="py-3">
-                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
-                        <!-- Hitung Mundur 1: Waktu Shalat -->
-                        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 flex flex-col justify-between shadow-sm">
-                            <div>
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-[11px] font-semibold mb-3">
-                                    ⏳ Menuju Waktu Shalat
-                                </span>
-                                <h3 id="cd-sholat-title" class="text-lg font-bold text-slate-900 dark:text-white leading-snug">Menghitung...</h3>
-                                <p id="cd-sholat-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
-                            </div>
-                            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
-                                <div id="cd-sholat-timer" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">00:00:00</div>
-                            </div>
-                        </div>
-
-                        <!-- Hitung Mundur 2: Kajian Terdekat -->
-                        <div onclick="switchPage('kajian')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')switchPage('kajian')" class="cursor-pointer group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 hover:border-amber-500/50 p-6 flex flex-col justify-between shadow-sm transition-all">
-                            <div>
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 text-[11px] font-semibold mb-3">
-                                    📖 Kajian Terdekat
-                                </span>
-                                <h3 id="cd-kajian-title" class="text-lg font-bold text-slate-900 dark:text-white leading-snug group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">Memuat jadwal kajian...</h3>
-                                <p id="cd-kajian-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
-                            </div>
-                            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-end justify-between gap-3">
-                                <div id="cd-kajian-timer" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">00:00:00</div>
-                                <a href="https://www.youtube.com/@mjr_mengaji/streams" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-600 text-white text-xs font-semibold hover:bg-red-500 transition-colors shrink-0">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
-                                    Live di YouTube
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 4. NASEHAT / SLIDE HADITS OTOMATIS -->
-            <section class="py-3">
-                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="bg-brand-50/70 dark:bg-slate-900 rounded-3xl border border-brand-200/60 dark:border-slate-800 p-6 flex flex-col justify-between shadow-sm">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                            <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-white dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-[11px] font-semibold">#Nasehat & Pengingat</span>
-                            <div class="flex items-center gap-3">
-                                <div id="hadits-dots" class="flex items-center gap-1.5"></div>
-                                <span class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:inline">Berganti otomatis</span>
-                            </div>
-                        </div>
-                        <div id="hadits-content" class="transition-opacity duration-300 min-h-[60px] flex flex-col justify-center">
-                            <p id="hadits-text" class="text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100 leading-relaxed italic"></p>
-                            <p id="hadits-source" class="text-xs font-bold text-brand-700 dark:text-brand-400 mt-1.5"></p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 5. KOTAK SEKILAS DONASI (KLIK KOTAK LANGSUNG BUKA LEMBAR DONASI) -->
-            <section class="py-5">
-                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div onclick="switchPage('donasi')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')switchPage('donasi')" class="cursor-pointer group bg-slate-900 dark:bg-slate-900/90 border border-transparent hover:border-brand-500/60 dark:border-slate-800 rounded-[2rem] p-6 sm:p-8 text-white relative overflow-hidden transition-all duration-300 hover:shadow-xl">
-                        <div class="mb-5">
-                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/10 text-brand-100 text-[11px] font-semibold mb-1.5">#Infaq & Donasi</span>
-                            <h2 class="text-xl sm:text-2xl font-bold tracking-tight group-hover:text-brand-400 transition-colors">Program Infaq & Donasi</h2>
-                        </div>
-
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                            <div id="home-infaq-slider" class="lg:col-span-7 bg-white/5 border border-white/10 rounded-2xl p-5 flex flex-col justify-between">
-                                <div id="home-infaq-slide-content" class="transition-opacity duration-300"></div>
-                                <div class="flex items-center justify-between mt-4 pt-3 border-t border-white/10">
-                                    <div id="home-infaq-dots" class="flex items-center gap-2"></div>
-                                    <div class="flex items-center gap-1.5">
-                                        <button onclick="event.stopPropagation(); prevInfaqSlide()" aria-label="Sebelumnya" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition-colors">
+                            <!-- Container Slide Program Infaq -->
+                            <div id="infaq-slider" class="relative bg-white/5 border border-white/10 rounded-2xl p-5 sm:p-6 overflow-hidden">
+                                <div id="infaq-slide-content" class="transition-opacity duration-300 min-h-[168px]"></div>
+                                <div class="flex items-center justify-between mt-5 pt-4 border-t border-white/10">
+                                    <div id="infaq-dots" class="flex items-center gap-2"></div>
+                                    <div class="flex items-center gap-2">
+                                        <button onclick="prevInfaqSlide()" aria-label="Slide sebelumnya" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                                         </button>
-                                        <button onclick="event.stopPropagation(); nextInfaqSlide()" aria-label="Berikutnya" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition-colors">
+                                        <button onclick="nextInfaqSlide()" aria-label="Slide berikutnya" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                                         </button>
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="lg:col-span-5 bg-white/5 border border-white/10 rounded-2xl p-5 flex flex-col justify-between gap-4">
-                                <div>
-                                    <p id="home-bank-name" class="text-xs text-slate-300 font-medium">Bank Syariah Indonesia (BSI)</p>
-                                    <p id="home-bank-number" class="text-2xl font-extrabold tracking-tight text-white mt-0.5 tabular-nums">7183377218</p>
-                                    <p id="home-bank-holder" class="text-xs text-slate-400 mt-0.5">a.n. Masjid Jabal Rahmah</p>
-                                </div>
-                                <div class="flex flex-wrap gap-2">
-                                    <button onclick="event.stopPropagation(); copyRekening()" class="flex-1 py-2.5 px-4 text-xs sm:text-sm font-semibold text-slate-900 bg-white rounded-xl hover:bg-brand-50 transition-all">
-                                        Salin No. Rek
-                                    </button>
-                                    <button onclick="event.stopPropagation(); openQrisModal()" class="py-2.5 px-4 text-xs sm:text-sm font-semibold text-white bg-brand-600 rounded-xl hover:bg-brand-500 transition-all">
-                                        Lihat QRIS
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 6. KOTAK SEKILAS DOKUMENTASI (KLIK KOTAK LANGSUNG BUKA LEMBAR DOKUMENTASI) -->
-            <section class="py-6">
-                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div onclick="switchPage('dokumentasi')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')switchPage('dokumentasi')" class="cursor-pointer group bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-200/80 dark:border-slate-800 hover:border-brand-500/50 p-6 sm:p-8 shadow-sm hover:shadow-md transition-all duration-300">
-                        <div class="mb-5">
-                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-[11px] font-semibold mb-1.5">#Dokumentasi</span>
-                            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">Dokumentasi Kegiatan</h2>
-                        </div>
-                        <div id="home-dok-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
-                    </div>
-                </div>
-            </section>
-        </div>
-
-        <!-- ==========================================================
-             VIEW 2: LEMBAR PENUH JADWAL KAJIAN
-             ========================================================== -->
-        <div id="page-kajian" class="page-view hidden fade-in py-10 md:py-14">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <button onclick="switchPage('beranda')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 mb-5">
-                    ← Kembali ke Beranda
-                </button>
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
-                    <div>
-                        <span class="inline-block px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-xs font-semibold mb-2">#Kajian</span>
-                        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Agenda & Jadwal Kajian Lengkap</h1>
-                        <p class="text-slate-600 dark:text-slate-400 text-sm mt-1.5 max-w-xl">Daftar seluruh majelis ilmu rutin, tahsin, dan kajian tematik di Masjid Jabal Rahmah.</p>
-                    </div>
-                    <div class="flex flex-wrap gap-2" id="kajian-filters">
-                        <button data-filter="Semua" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-900 dark:bg-brand-600 text-white transition-all">Semua</button>
-                        <button data-filter="Rutin" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 transition-all">Rutin</button>
-                        <button data-filter="Tematik" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 transition-all">Tematik</button>
-                        <button data-filter="Tahsin" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 transition-all">Tahsin</button>
-                    </div>
-                </div>
-                <div id="kajian-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-            </div>
-        </div>
-
-        <!-- ==========================================================
-             VIEW 3: LEMBAR PENUH INFAQ & DONASI
-             ========================================================== -->
-        <div id="page-donasi" class="page-view hidden fade-in py-10 md:py-14">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <button onclick="switchPage('beranda')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 mb-5">
-                    ← Kembali ke Beranda
-                </button>
-                <div class="mb-8">
-                    <span class="inline-block px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-xs font-semibold mb-2">#Infaq & Donasi</span>
-                    <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Program & Laporan Donasi</h1>
-                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-1.5 max-w-xl">Rincian lengkap program kebaikan Masjid Jabal Rahmah serta saluran infaq resmi.</p>
-                </div>
-
-                <div class="bg-slate-900 dark:bg-slate-900/90 dark:border dark:border-slate-800 rounded-[2rem] p-6 sm:p-10 text-white mb-10">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                        <div class="lg:col-span-7 space-y-5">
-                            <h2 class="text-xl sm:text-2xl font-bold">Saluran Resmi Infaq</h2>
-                            <p class="text-sm text-slate-300 leading-relaxed">Setiap rupiah yang Anda infaqkan dikelola secara transparan untuk pengembangan fasilitas ibadah, media dakwah, dan pendidikan Al-Qur'an.</p>
+                            <!-- Kotak Rekening, Tombol Salin & Konfirmasi WA -->
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/5 border border-white/10 rounded-2xl p-5">
                                 <div>
                                     <p id="bank-name" class="text-xs text-slate-300 font-medium">Bank Syariah Indonesia (BSI)</p>
                                     <p id="bank-number" class="text-2xl font-extrabold tracking-tight text-white mt-0.5 tabular-nums">7183377218</p>
                                     <p id="bank-holder" class="text-xs text-slate-400 mt-0.5">a.n. Masjid Jabal Rahmah</p>
                                 </div>
-                                <button onclick="copyRekening()" class="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-slate-900 bg-white rounded-xl hover:bg-brand-50 transition-all shrink-0">
-                                    Salin No. Rek
-                                </button>
+                                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
+                                    <button onclick="copyRekening()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-slate-900 bg-white rounded-xl hover:bg-brand-50 hover:-translate-y-0.5 active:scale-95 transition-all duration-200">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                        </svg>
+                                        Salin No. Rek
+                                    </button>
+                                    <a id="btn-konfirmasi-wa" href="https://wa.me/6282298997232?text=Assalamu'alaikum%20Pengurus%20DKM%20Masjid%20Jabal%20Rahmah%2C%20saya%20ingin%20konfirmasi%20infaq%20yang%20telah%20ditransfer." target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white bg-brand-600 rounded-xl hover:bg-brand-500 hover:-translate-y-0.5 active:scale-95 transition-all duration-200">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                                        </svg>
+                                        Konfirmasi WA
+                                    </a>
+                                </div>
                             </div>
                         </div>
+
                         <div class="lg:col-span-5 flex justify-center lg:justify-end">
-                            <div class="bg-white text-slate-900 rounded-3xl p-5 shadow-xl w-full max-w-[260px] text-center">
+                            <div class="bg-white text-slate-900 rounded-3xl p-6 shadow-xl w-full max-w-xs text-center transition-transform duration-300 hover:-translate-y-1">
                                 <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Scan QRIS Infaq</span>
-                                <div class="aspect-square mt-3 mb-3 rounded-2xl bg-slate-50 border border-slate-100 p-2.5 flex items-center justify-center overflow-hidden">
+                                <div class="aspect-square mt-4 mb-4 rounded-2xl bg-slate-50 border border-slate-100 p-3 flex items-center justify-center overflow-hidden">
                                     <img id="qris-img" src="" alt="QRIS Masjid Jabal Rahmah" class="w-full h-full object-contain">
                                 </div>
-                                <button onclick="openQrisModal()" class="w-full py-2 rounded-xl bg-surface border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-900 hover:text-white transition-all">
-                                    Perbesar QRIS
+                                <p id="qris-label" class="text-sm font-bold text-slate-900">Masjid Jabal Rahmah</p>
+                                <button onclick="openQrisModal()" class="mt-3 w-full py-2.5 rounded-xl bg-surface border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-900 hover:text-white transition-all duration-200">
+                                    Perbesar Kode QRIS
                                 </button>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-5">Daftar Program Berjalan</h2>
-                <div id="donasi-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
             </div>
-        </div>
+        </section>
 
         <!-- ==========================================================
-             VIEW 4: LEMBAR PENUH DOKUMENTASI
+             5. DAFTAR LENGKAP UPDATE PROGRAM DONASI
              ========================================================== -->
-        <div id="page-dokumentasi" class="page-view hidden fade-in py-10 md:py-14">
+        <section id="program-donasi" class="py-12 md:py-16">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <button onclick="switchPage('beranda')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 mb-5">
-                    ← Kembali ke Beranda
-                </button>
-                <div class="mb-8">
-                    <span class="inline-block px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-xs font-semibold mb-2">#Dokumentasi</span>
-                    <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Galeri Dokumentasi Kegiatan</h1>
-                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-1.5 max-w-xl">Kumpulan momen kegiatan ibadah, kajian, pendidikan, dan bakti sosial Masjid Jabal Rahmah.</p>
+                <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-xs font-semibold mb-3">#Update Donasi</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Program & Laporan Donasi</h2>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2 max-w-xl">Rincian lengkap berbagai program kebaikan dan pembaruan dana masuk terbaru dari jamaah.</p>
+                    </div>
                 </div>
-                <div id="dokumentasi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+                <div id="donasi-grid" class="reveal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Di-render otomatis via JS -->
+                </div>
             </div>
-        </div>
+        </section>
+
+        <!-- ==========================================================
+             6. DOKUMENTASI KEGIATAN (OTOMATIS SEMBUNYI JIKA KOSONG)
+             ========================================================== -->
+        <section id="dokumentasi" class="py-12 md:py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-xs font-semibold mb-3">#Dokumentasi</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Dokumentasi Kegiatan</h2>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2 max-w-xl">Kumpulan momen kegiatan ibadah, kajian, pendidikan, dan bakti sosial Masjid Jabal Rahmah.</p>
+                    </div>
+                </div>
+
+                <div id="dokumentasi-grid" class="reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Di-render otomatis via JS -->
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- ==========================================================
-         FOOTER
+         7. FOOTER BERSIH + GOOGLE MAPS + APP LINKS
          ========================================================== -->
-    <footer id="kontak" class="mt-12 bg-white dark:bg-slate-900 border-t border-slate-200/80 dark:border-slate-800 pt-12 pb-8 transition-colors">
+    <footer id="kontak" class="reveal mt-16 bg-white dark:bg-slate-900 border-t border-slate-200/80 dark:border-slate-800 pt-14 pb-8 transition-colors duration-300">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-100 dark:border-slate-800">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-100 dark:border-slate-800">
                 <div class="md:col-span-5">
-                    <div class="flex items-center gap-3 mb-3">
-                        <div id="footer-logo-container" class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-center overflow-hidden shrink-0"></div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div id="footer-logo-container" class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-center overflow-hidden shrink-0">
+                            <svg class="w-4 h-4 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 3L4 9v12h16V9l-8-6z"/>
+                                <path d="M9 21v-6a3 3 0 0 1 6 0v6"/>
+                            </svg>
+                        </div>
                         <span id="footer-name" class="font-bold text-slate-900 dark:text-white text-base">Masjid Jabal Rahmah</span>
                     </div>
                     <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
                         Pusat ibadah, kajian ilmu, dan kegiatan sosial masyarakat yang ramah untuk seluruh kalangan.
                     </p>
                 </div>
+
                 <div class="md:col-span-4">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Alamat</h4>
-                    <p id="footer-address" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-2"></p>
-                    <p id="footer-email" class="text-sm text-slate-500 dark:text-slate-400"></p>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Alamat</h4>
+                    <p id="footer-address" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
+                        Komplek Bengkong Nusantara, Blok D No.1, Sadai, Kec. Bengkong, Kota Batam, Kepulauan Riau, 29444
+                    </p>
+                    <p id="footer-email" class="text-sm text-slate-500 dark:text-slate-400">mjrbatam@gmail.com</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Masjid+Jabal+Rahmah+Bengkong+Nusantara+Batam" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-3 text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        Buka di Google Maps →
+                    </a>
                 </div>
+
                 <div class="md:col-span-3">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Media Sosial</h4>
-                    <div class="flex flex-col space-y-2 text-sm font-medium text-slate-600 dark:text-slate-300">
-                        <a id="social-ig" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 dark:hover:text-brand-400">Instagram</a>
-                        <a id="social-yt" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 dark:hover:text-brand-400">YouTube</a>
-                        <a id="social-wa" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 dark:hover:text-brand-400">WhatsApp</a>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Media Sosial</h4>
+                    <div class="flex flex-col space-y-2.5 text-sm font-medium text-slate-600 dark:text-slate-300">
+                        <a id="social-ig" href="https://www.instagram.com/mjr_mengaji/" onclick="openSocialApp('instagram', event)" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Instagram</a>
+                        <a id="social-yt" href="https://youtube.com/@mjr_mengaji?si=1aLdnO5uUG4SZ_Nu" onclick="openSocialApp('youtube', event)" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">YouTube</a>
+                        <a id="social-wa" href="https://wa.me/6282298997232" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">WhatsApp</a>
                     </div>
                 </div>
             </div>
-            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
                 <p id="footer-copyright">&copy; 2026 Masjid Jabal Rahmah. Hak cipta dilindungi.</p>
                 <p>Dibangun dengan semangat berbagi & kebersamaan.</p>
             </div>
         </div>
     </footer>
 
-    <!-- MODALS & TOAST -->
+    <!-- MODAL DETAIL KAJIAN -->
     <div id="kajian-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
         <div class="modal-panel bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 dark:border-slate-800 relative">
-            <button onclick="hideModal('kajian-modal')" aria-label="Tutup" class="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+            <button onclick="closeKajianModal()" aria-label="Tutup Modal" class="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
             <span id="modal-badge" class="inline-block px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-xs font-semibold mb-3">#Rutin</span>
-            <h3 id="modal-title" class="text-xl font-bold text-slate-900 dark:text-white leading-snug mb-1"></h3>
-            <p id="modal-speaker" class="text-sm font-medium text-slate-600 dark:text-slate-300 mb-4"></p>
-            <div class="space-y-2 bg-surface dark:bg-slate-800/60 rounded-2xl p-4 border border-slate-200/70 dark:border-slate-700 mb-5 text-xs sm:text-sm">
-                <p id="modal-time" class="text-slate-700 dark:text-slate-200"></p>
-                <p id="modal-location" class="text-slate-700 dark:text-slate-200"></p>
-            </div>
-            <p id="modal-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6"></p>
-            <div class="flex flex-col sm:flex-row gap-2.5">
-                <button id="modal-cal-btn" onclick="addKajianToCalendar()" class="flex-1 py-3 px-4 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-500 transition-colors flex items-center justify-center gap-2">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-snug mb-2">Judul Kajian</h3>
+            <p id="modal-speaker" class="text-sm font-medium text-slate-600 dark:text-slate-300 mb-5">Pemateri</p>
+            <div class="space-y-3 bg-surface dark:bg-slate-800/60 rounded-2xl p-4 border border-slate-200/70 dark:border-slate-700 mb-6 text-sm">
+                <div class="flex items-center gap-3 text-slate-700 dark:text-slate-200">
+                    <svg class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                     </svg>
-                    Simpan ke Kalender
-                </button>
-                <button onclick="hideModal('kajian-modal')" class="py-3 px-6 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
-                    Tutup
-                </button>
+                    <span id="modal-time">Waktu</span>
+                </div>
+                <div class="flex items-center gap-3 text-slate-700 dark:text-slate-200">
+                    <svg class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <span id="modal-location">Ruang Utama Masjid Jabal Rahmah</span>
+                </div>
             </div>
+            <p id="modal-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-7">Deskripsi singkat kajian...</p>
+            <button onclick="closeKajianModal()" class="w-full py-3 rounded-xl bg-slate-900 dark:bg-brand-600 text-white text-sm font-semibold hover:bg-slate-800 dark:hover:bg-brand-500 transition-colors">
+                Tutup Informasi
+            </button>
         </div>
     </div>
 
+    <!-- MODAL PERBESAR QRIS -->
     <div id="qris-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
         <div class="modal-panel bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 dark:border-slate-800 relative text-center">
-            <button onclick="hideModal('qris-modal')" aria-label="Tutup" class="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+            <button onclick="closeQrisModal()" aria-label="Tutup QRIS" class="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
             <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Scan QRIS Infaq</span>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1 mb-4">Masjid Jabal Rahmah</h3>
-            <div class="aspect-square bg-white rounded-2xl border border-slate-100 p-4 flex items-center justify-center mb-4">
+            <h3 id="qris-modal-title" class="text-lg font-bold text-slate-900 dark:text-white mt-1 mb-4">Masjid Jabal Rahmah</h3>
+            <div class="aspect-square bg-white rounded-2xl border border-slate-100 p-4 flex items-center justify-center mb-5">
                 <img id="qris-modal-img" src="" alt="QRIS Diperbesar" class="w-full h-full object-contain">
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400">Dapat di-scan menggunakan semua aplikasi e-Wallet & Mobile Banking.</p>
         </div>
     </div>
 
+    <!-- MODAL PERBESAR FOTO DOKUMENTASI -->
     <div id="foto-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
         <div class="modal-panel bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl border border-slate-100 dark:border-slate-800 relative">
-            <button onclick="hideModal('foto-modal')" aria-label="Tutup" class="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/90 dark:bg-slate-800/90 text-slate-600 dark:text-slate-200 shadow">✕</button>
+            <button onclick="closeFotoModal()" aria-label="Tutup Foto" class="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/90 dark:bg-slate-800/90 text-slate-600 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors shadow">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
             <div class="rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 mb-4 max-h-[65vh] flex items-center justify-center">
-                <img id="foto-modal-img" src="" alt="Dokumentasi" class="w-full h-full object-contain max-h-[65vh]">
+                <img id="foto-modal-img" src="" alt="Dokumentasi Kegiatan" class="w-full h-full object-contain max-h-[65vh]">
             </div>
-            <span id="foto-modal-date" class="text-xs font-semibold text-brand-600 dark:text-brand-400"></span>
-            <h3 id="foto-modal-title" class="text-lg font-bold text-slate-900 dark:text-white mt-0.5 mb-1"></h3>
-            <p id="foto-modal-desc" class="text-sm text-slate-600 dark:text-slate-300"></p>
+            <span id="foto-modal-date" class="text-xs font-semibold text-brand-600 dark:text-brand-400">Tanggal</span>
+            <h3 id="foto-modal-title" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-0.5 mb-1">Judul Kegiatan</h3>
+            <p id="foto-modal-desc" class="text-sm text-slate-600 dark:text-slate-300">Keterangan...</p>
         </div>
     </div>
 
+    <!-- TOAST NOTIFICATION -->
     <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
-        <div class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 dark:bg-slate-800 text-white text-sm font-medium shadow-xl border border-slate-700/50">
-            <span class="text-brand-400">✓</span>
-            <span>Nomor rekening berhasil disalin</span>
+        <div class="flex items-center gap-2.5 px-5 py-3 rounded-full bg-slate-900 dark:bg-slate-800 text-white text-sm font-medium shadow-xl border border-slate-700/50">
+            <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span id="toast-msg">Nomor rekening berhasil disalin</span>
         </div>
     </div>
 
+    <!-- ==========================================================
+         SITE_CONFIG & JAVASCRIPT
+         ========================================================== -->
     <script>
         const SITE_CONFIG = {
             nama_masjid: "Masjid Jabal Rahmah",
             tagline: "Bengkong Nusantara, Batam",
             alamat: "Komplek Bengkong Nusantara, Blok D No.1, Sadai, Kec. Bengkong, Kota Batam, Kepulauan Riau, 29444",
             email: "mjrbatam@gmail.com",
+
             logo_url: "logo.jpg",
-            qris_url: "qris rev.jpg",
+            banner_url: "", // kosongkan agar animasi langit dinamis tampil
+            qris_url: "qris-rev.jpg", // pastikan file qris rev.jpg di GitHub sudah di-rename
+            hero_sky_mode: "auto", // auto | pagi | siang | sore | malam
+
+            countdown_enabled: true,
             kajian_terdekat: {
                 judul: "Kajian Rutin: Kitab Aqidah Thahawiyah",
                 tema: "Bersama Al-Ustadz Rahmat Nur Hidayat",
                 tanggal: "2026-12-23",
-                jam: "18:30",
-                live_url: "https://www.youtube.com/@mjr_mengaji/streams"
+                jam: "18:30"
             },
+
+            hadits_enabled: true,
             hadits_durasi: 6,
             daftar_hadits: [
                 { teks: "Sebaik-baik kalian adalah yang belajar Al-Qur’an dan mengajarkannya.", sumber: "HR. Al-Bukhari" },
@@ -683,450 +809,8 @@
                 { teks: "Sedekah tidaklah mengurangi harta sedikit pun.", sumber: "HR. Muslim" },
                 { teks: "Senyummu di hadapan saudaramu adalah sedekah.", sumber: "HR. At-Tirmidzi" }
             ],
+
             jadwal_sholat: [
                 { nama: "Subuh", jam: "04:42" },
                 { nama: "Dzuhur", jam: "12:04" },
-                { nama: "Ashar", jam: "15:26" },
-                { nama: "Maghrib", jam: "18:06" },
-                { nama: "Isya", jam: "19:18" }
-            ],
-            daftar_kajian: [
-                { id: 1, kategori: "Tahsin", judul: "Tahsin Al-Qur'an Karim", pemateri: "Al-Ustadz Abu Fawwaz حَفِظَهُ الله", waktu: "Setiap Senin Malam • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Pembelajaran untuk memperbaiki bacaan Al-Qur'an sesuai kaidah tajwid dan makharijul huruf." },
-                { id: 2, kategori: "Tahsin", judul: "Kelas Tahsin Private", pemateri: "Al-Ustadz Adam Ar-Rohily, S.Pd. حَفِظَهُ الله", waktu: "Setiap Senin Malam • Ba'da Maghrib", lokasi: "Ruang Kelas TPQ / Masjid Jabal Rahmah", deskripsi: "Bimbingan privat membaca Al-Qur'an dengan tartil sesuai kaidah tajwid dan makharijul huruf." },
-                { id: 3, kategori: "Rutin", judul: "Kitab Al Wajiz Fii Fiqhisunnah Wal Kitabil Aziz", pemateri: "Al-Ustadz M. Thoha Abu Salman, Lc. حَفِظَهُ الله", waktu: "Setiap Selasa Malam • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Kitab ringkasan fikih Islam yang membahas hukum-hukum ibadah dan muamalah berdasarkan Al-Qur'an dan As-Sunnah." },
-                { id: 4, kategori: "Rutin", judul: "Kitab Aqidah Thahawiyah", pemateri: "Al-Ustadz Rahmat Nur Hidayat حَفِظَهُ الله", waktu: "Setiap Rabu Malam • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Penjelasan pokok-pokok akidah Ahlus Sunnah wal Jama'ah berdasarkan kitab karya Imam Abu Ja'far Ath-Thahawi.", is_live: true, live_url: "https://www.youtube.com/@mjr_mengaji/streams" },
-                { id: 5, kategori: "Rutin", judul: "Kitab Al-Ishbah Fii Bayan Manhaj Salafi Fii Tarbiyah wal Ishlah", pemateri: "Al-Ustadz Abu Nida, S.Pd.I. حَفِظَهُ الله", waktu: "Setiap Kamis Malam • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Pembahasan tentang manhaj Salaf dalam pendidikan, pembinaan, dan perbaikan umat." },
-                { id: 6, kategori: "Rutin", judul: "Khutbah dan Shalat Jum'at", pemateri: "Al-Ustadz Rahmat Nur Hidayat حَفِظَهُ الله", waktu: "Jum'at • Waktu Shalat Jum'at", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Pelaksanaan Khutbah dan Shalat Jum'at berjamaah di Masjid Jabal Rahmah." },
-                { id: 7, kategori: "Rutin", judul: "Kitab Suwar Min Hayati Tabi'in", pemateri: "Al-Ustadz Ahmad Wahib, M.A. حَفِظَهُ الله", waktu: "Setiap Jum'at Malam • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Kisah kehidupan para tabi'in yang penuh keteladanan, kesabaran, ketakwaan, dan pelajaran berharga." },
-                { id: 8, kategori: "Rutin", judul: "Kitab Silsilah A'malul Qulub", pemateri: "Al-Ustadz Rahmat Nur Hidayat حَفِظَهُ الله", waktu: "Setiap Sabtu Pagi • Ba'da Subuh", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Pembahasan amalan-amalan hati seperti ikhlas, tawakal, cinta, takut, dan berharap kepada Allah." },
-                { id: 9, kategori: "Rutin", judul: "Ahadits Ishlahil Qulub", pemateri: "Al-Ustadz Abu Fairuz, Lc., M.A. حَفِظَهُ الله", waktu: "Sabtu Malam (Pekan 1 & 4) • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Kajian hadis-hadis Nabi ﷺ tentang penyucian, perbaikan, dan amalan hati." },
-                { id: 10, kategori: "Rutin", judul: "Kitab Tafsir Al-Qur'an", pemateri: "Al-Ustadz Ferry Ansor, B.A. حَفِظَهُ الله", waktu: "Sabtu Malam (Pekan 2 & 3) • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Penjelasan makna ayat-ayat Al-Qur'an agar dapat dipahami dan diamalkan dalam kehidupan." },
-                { id: 11, kategori: "Rutin", judul: "Syarah Kitab Al-Kabair", pemateri: "Al-Ustadz Abu Nida, S.Pd.I. حَفِظَهُ الله", waktu: "Setiap Ahad Pagi • Ba'da Subuh", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Penjelasan tentang dosa-dosa besar, bahaya dan akibatnya, serta peringatan agar seorang muslim menjauhinya." },
-                { id: 12, kategori: "Rutin", judul: "Syarah Riyadhush Shalihin", pemateri: "Al-Ustadz Abu Ahmad Supiandi حَفِظَهُ الله", waktu: "Setiap Ahad Malam • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Penjelasan hadis-hadis pilihan tentang keimanan, ibadah, akhlak, dan amalan saleh." },
-                { id: 13, kategori: "Tematik", judul: "Kajian Islam Anak (KAI)", pemateri: "Al-Ustadz Muhammad Ridwan, S.Li. & Al-Ustadz Zulkifli, S.Pd., Gr. حَفِظَهُمَا الله", waktu: "Sesuai Jadwal KAI • Pagi", lokasi: "Masjid Jabal Rahmah", deskripsi: "Pembinaan adab dan pengenalan ilmu agama untuk anak-anak dengan cara yang menyenangkan." },
-                { id: 14, kategori: "Tematik", judul: "Kajian Muslimah", pemateri: "Al-Ustadz Mardoni Saputra, Lc. حَفِظَهُ الله", waktu: "Sesuai Jadwal • Ba'da Dhuha / Pagi", lokasi: "Ruang Muslimah Masjid Jabal Rahmah", deskripsi: "Kajian khusus muslimah untuk menambah ilmu agama dan membangun keluarga yang sakinah." },
-                { id: 15, kategori: "Tematik", judul: "Tabligh Akbar: Untukmu yang Ingin Masuk Surga", pemateri: "Al-Ustadz Farhan Abu Furaihan حَفِظَهُ الله", waktu: "Sesuai Jadwal Tabligh Akbar • Ba'da Maghrib", lokasi: "Ruang Utama & Teras Masjid Jabal Rahmah", deskripsi: "Kajian tematik spesial terbuka untuk umum, muslimin dan muslimah." }
-            ],
-            rekening_infaq: {
-                nama_bank: "Bank Syariah Indonesia (BSI)",
-                nomor_rekening: "7183377218",
-                atas_nama: "Masjid Jabal Rahmah"
-            },
-            program_donasi: [
-                { judul: "Pengadaan Karpet Masjid", kategori: "Pengadaan Karpet", terkumpul: 19400000, target: 596400000, update: "Desember 2026", keterangan: "Pengembangan fasilitas ruang ibadah utama dan sarana pendukung jamaah." },
-                { judul: "Pengadaan Kamera", kategori: "Pengadaan Media", terkumpul: 650000, target: 41800000, update: "22 Desember 2026", keterangan: "Pemenuhan kebutuhan media dalam mengembangkan dakwah." }
-            ],
-            dokumentasi: [
-                { judul: "Kajian Rutin Ba'da Maghrib", tanggal: "Desember 2026", gambar: "logo.jpg", keterangan: "Suasana jamaah saat mengikuti kajian rutin mingguan di ruang utama." },
-                { judul: "Kegiatan Tahsin Al-Qur'an", tanggal: "Desember 2026", gambar: "logo.jpg", keterangan: "Pembinaan bacaan Al-Qur'an bersama ustadz di Masjid Jabal Rahmah." },
-                { judul: "Gotong Royong Bersih Masjid", tanggal: "November 2026", gambar: "logo.jpg", keterangan: "Kerja bakti rutin pengurus DKM dan jamaah sekitar menjaga kebersihan masjid." }
-            ],
-            sosial: {
-                instagram: "https://instagram.com/",
-                youtube: "https://www.youtube.com/@mjr_mengaji/streams",
-                whatsapp: "https://wa.me/6281234567890"
-            }
-        };
-
-        const DEFAULT_QRIS_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#fff"/><rect x="20" y="20" width="50" height="50" fill="#0f172a"/><rect x="130" y="20" width="50" height="50" fill="#0f172a"/><rect x="20" y="130" width="50" height="50" fill="#0f172a"/><rect x="90" y="90" width="40" height="40" fill="#059669"/></svg>`);
-
-        // Dark Mode
-        if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
-        function toggleTheme() {
-            document.documentElement.classList.toggle('dark');
-            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
-        }
-
-        // Animasi Langit Dinamis Hero
-        function initHeroSky() {
-            const heroCard = document.getElementById('heroCard');
-            const skyLayer = document.getElementById('skyLayer');
-            for (let i = 0; i < 24; i++) {
-                const star = document.createElement('div');
-                star.className = 'star';
-                const size = Math.random() * 2.5 + 1;
-                star.style.width = `${size}px`;
-                star.style.height = `${size}px`;
-                star.style.right = `${Math.random() * 48}%`;
-                star.style.top = `${Math.random() * 65}%`;
-                star.style.animationDelay = `${Math.random() * 3}s`;
-                skyLayer.appendChild(star);
-            }
-            const applyTimeTheme = () => {
-                const h = new Date().getHours();
-                const mode = (h >= 5 && h < 11) ? 'pagi' : (h >= 11 && h < 15) ? 'siang' : (h >= 15 && h < 18) ? 'sore' : 'malam';
-                heroCard.classList.remove('pagi', 'siang', 'sore', 'malam');
-                heroCard.classList.add(mode);
-            };
-            applyTimeTheme();
-            setInterval(applyTimeTheme, 600000);
-        }
-
-        // Page Switcher (Cover Majalah -> Lembar Terpisah)
-        function switchPage(pageName) {
-            document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
-            const target = document.getElementById(`page-${pageName}`);
-            if (target) target.classList.remove('hidden');
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.classList.toggle('nav-link-active', btn.dataset.nav === pageName);
-            });
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function formatRupiah(num) { return 'Rp ' + Number(num || 0).toLocaleString('id-ID'); }
-        function pad2(n) { return String(Math.max(0, Math.floor(n))).padStart(2, '0'); }
-
-        window.addEventListener('scroll', () => {
-            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            document.getElementById('scroll-progress').style.width = `${docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0}%`;
-        }, { passive: true });
-
-        function applyConfig() {
-            document.title = `${SITE_CONFIG.nama_masjid} — Pusat Ibadah, Ilmu & Jamaah`;
-            document.getElementById('site-name-header').textContent = SITE_CONFIG.nama_masjid;
-            document.getElementById('site-tagline-header').textContent = SITE_CONFIG.tagline;
-            document.getElementById('footer-name').textContent = SITE_CONFIG.nama_masjid;
-            document.getElementById('footer-address').textContent = SITE_CONFIG.alamat;
-            document.getElementById('footer-email').textContent = SITE_CONFIG.email;
-            if (SITE_CONFIG.logo_url) {
-                const logoImg = `<img src="${SITE_CONFIG.logo_url}" alt="Logo" class="w-full h-full object-cover">`;
-                document.getElementById('header-logo-container').innerHTML = logoImg;
-                document.getElementById('footer-logo-container').innerHTML = logoImg;
-            }
-            const qrisSrc = SITE_CONFIG.qris_url || DEFAULT_QRIS_SVG;
-            document.getElementById('qris-img').src = qrisSrc;
-            document.getElementById('qris-modal-img').src = qrisSrc;
-            ['home-bank-name', 'bank-name'].forEach(id => document.getElementById(id).textContent = SITE_CONFIG.rekening_infaq.nama_bank);
-            ['home-bank-number', 'bank-number'].forEach(id => document.getElementById(id).textContent = SITE_CONFIG.rekening_infaq.nomor_rekening);
-            ['home-bank-holder', 'bank-holder'].forEach(id => document.getElementById(id).textContent = `a.n. ${SITE_CONFIG.rekening_infaq.atas_nama}`);
-            document.getElementById('social-ig').href = SITE_CONFIG.sosial.instagram;
-            document.getElementById('social-yt').href = SITE_CONFIG.sosial.youtube;
-            document.getElementById('social-wa').href = SITE_CONFIG.sosial.whatsapp;
-        }
-
-        // Jadwal Shalat + 2 Hitung Mundur (Waktu Shalat & Kajian Terdekat)
-        function updateClockAndPrayers() {
-            const now = new Date();
-            document.getElementById('current-date-label').textContent = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-            document.getElementById('live-clock').textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())} WIB`;
-
-            // --- Hitung Mundur 1: Waktu Shalat ---
-            const currentSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-            let nextIdx = SITE_CONFIG.jadwal_sholat.findIndex(p => {
-                const [h, m] = p.jam.split(':').map(Number);
-                return (h * 3600 + m * 60) > currentSec;
-            });
-            const isTomorrow = (nextIdx === -1);
-            if (isTomorrow) nextIdx = 0;
-
-            document.getElementById('prayer-grid').innerHTML = SITE_CONFIG.jadwal_sholat.map((p, idx) => {
-                const isNext = idx === nextIdx;
-                return `
-                    <div class="rounded-2xl p-3.5 text-center border transition-all ${
-                        isNext
-                        ? 'bg-slate-900 dark:bg-brand-600 text-white border-slate-900 dark:border-brand-500 shadow-md prayer-active-pulse'
-                        : 'bg-surface dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 border-slate-200/70 dark:border-slate-700'
-                    }">
-                        <span class="text-[11px] font-semibold ${isNext ? 'text-brand-400 dark:text-brand-100' : 'text-slate-500 dark:text-slate-400'}">${p.nama}</span>
-                        <p class="text-lg sm:text-xl font-bold tabular-nums mt-0.5">${p.jam}</p>
-                        <p class="text-[10px] mt-0.5 ${isNext ? 'text-slate-300 dark:text-brand-50' : 'text-transparent'}">${isNext ? (isTomorrow ? 'Besok' : 'Selanjutnya') : '-'}</p>
-                    </div>
-                `;
-            }).join('');
-
-            const nextPrayer = SITE_CONFIG.jadwal_sholat[nextIdx];
-            const [nh, nm] = nextPrayer.jam.split(':').map(Number);
-            let targetSec = nh * 3600 + nm * 60;
-            if (isTomorrow) targetSec += 86400;
-            const diffSec = Math.max(0, targetSec - currentSec);
-
-            document.getElementById('cd-sholat-title').textContent = `Shalat ${nextPrayer.nama} (${nextPrayer.jam} WIB)${isTomorrow ? ' • Besok' : ''}`;
-            document.getElementById('cd-sholat-subtitle').textContent = 'Mari bersiap menunaikan shalat tepat waktu di masjid.';
-            document.getElementById('cd-sholat-timer').textContent = `${pad2(diffSec / 3600)}:${pad2((diffSec % 3600) / 60)}:${pad2(diffSec % 60)}`;
-
-            // --- Hitung Mundur 2: Kajian Terdekat ---
-            const k = SITE_CONFIG.kajian_terdekat || {};
-            const kTitleEl = document.getElementById('cd-kajian-title');
-            const kSubEl = document.getElementById('cd-kajian-subtitle');
-            const kTimerEl = document.getElementById('cd-kajian-timer');
-
-            if (k.tanggal && k.jam) {
-                const kTarget = new Date(`${k.tanggal}T${k.jam}:00`);
-                const diffMs = kTarget - now;
-                kTitleEl.textContent = k.judul || 'Kajian Masjid Jabal Rahmah';
-                kSubEl.textContent = `${k.tema ? k.tema + ' • ' : ''}${kTarget.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' })} • ${k.jam} WIB`;
-
-                if (diffMs > 0) {
-                    const days = Math.floor(diffMs / 86400000);
-                    const hrs = Math.floor((diffMs % 86400000) / 3600000);
-                    const mins = Math.floor((diffMs % 3600000) / 60000);
-                    const secs = Math.floor((diffMs % 60000) / 1000);
-                    kTimerEl.textContent = `${days > 0 ? days + 'h ' : ''}${pad2(hrs)}:${pad2(mins)}:${pad2(secs)}`;
-                } else {
-                    kTimerEl.textContent = 'Sedang / Selesai';
-                }
-            } else {
-                kTitleEl.textContent = 'Belum ada jadwal kajian terdekat';
-                kSubEl.textContent = 'Cek halaman Kajian untuk melihat jadwal rutin.';
-                kTimerEl.textContent = '--:--:--';
-            }
-        }
-
-        // Slide Hadits / Nasehat Otomatis
-        let haditsIdx = 0;
-        function renderHaditsSlide() {
-            const list = SITE_CONFIG.daftar_hadits;
-            if (!list.length) return;
-            const content = document.getElementById('hadits-content');
-            content.style.opacity = '0';
-            setTimeout(() => {
-                document.getElementById('hadits-text').textContent = `“${list[haditsIdx].teks}”`;
-                document.getElementById('hadits-source').textContent = `— ${list[haditsIdx].sumber}`;
-                content.style.opacity = '1';
-            }, 180);
-            document.getElementById('hadits-dots').innerHTML = list.map((_, i) => `
-                <button onclick="haditsIdx=${i};renderHaditsSlide();" aria-label="Hadits ${i+1}" class="h-1.5 rounded-full transition-all ${i === haditsIdx ? 'w-5 bg-brand-600 dark:bg-brand-400' : 'w-1.5 bg-brand-300/60 dark:bg-slate-600'}"></button>
-            `).join('');
-        }
-
-        // Kajian Full Page + Lencana Sedang Live
-        function renderKajian(filter = 'Semua') {
-            const list = filter === 'Semua' ? SITE_CONFIG.daftar_kajian : SITE_CONFIG.daftar_kajian.filter(i => i.kategori === filter);
-            document.getElementById('kajian-grid').innerHTML = list.map(item => `
-                <article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 flex flex-col justify-between hover:border-brand-500/40 hover:shadow-md transition-all">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
-                                item.kategori === 'Tematik' ? 'bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400' :
-                                item.kategori === 'Tahsin' ? 'bg-sky-50 dark:bg-sky-900/30 text-sky-700 dark:text-sky-400' :
-                                'bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-400'
-                            }">#${item.kategori}</span>
-
-                            ${item.is_live && item.live_url ? `
-                                <a href="${item.live_url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-500/15 text-red-600 dark:text-red-400 text-[11px] font-bold hover:bg-red-600 hover:text-white transition-colors">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
-                                    Sedang Live
-                                </a>
-                            ` : ''}
-                        </div>
-                        <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug mb-1.5">${item.judul}</h3>
-                        <p class="text-xs font-medium text-slate-600 dark:text-slate-300 mb-3">${item.pemateri}</p>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-4">🕒 ${item.waktu}</p>
-                    </div>
-                    <button onclick="openKajianModal(${item.id})" class="w-full py-2 px-3 rounded-xl bg-surface dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-900 dark:hover:bg-brand-600 hover:text-white transition-all">
-                        Lihat Detail
-                    </button>
-                </article>
-            `).join('');
-        }
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.filter-btn').forEach(b => {
-                    b.classList.remove('bg-slate-900', 'dark:bg-brand-600', 'text-white');
-                    b.classList.add('bg-white', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-700', 'text-slate-600', 'dark:text-slate-300');
-                });
-                btn.classList.add('bg-slate-900', 'dark:bg-brand-600', 'text-white');
-                btn.classList.remove('bg-white', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-700', 'text-slate-600', 'dark:text-slate-300');
-                renderKajian(btn.dataset.filter);
-            });
-        });
-
-        // Carousel Donasi Beranda + Full Page
-        let infaqSlideIdx = 0;
-        let infaqTimer;
-        function renderInfaqSlide() {
-            const list = SITE_CONFIG.program_donasi;
-            if (!list.length) return;
-            const item = list[infaqSlideIdx];
-            const pct = item.target > 0 ? Math.min(100, Math.round((item.terkumpul / item.target) * 100)) : 0;
-            const content = document.getElementById('home-infaq-slide-content');
-            content.style.opacity = '0';
-            setTimeout(() => {
-                content.innerHTML = `
-                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/10 text-brand-300 text-[11px] font-semibold mb-2">#${item.kategori}</span>
-                    <h3 class="text-lg font-bold text-white mb-1">${item.judul}</h3>
-                    <p class="text-xs text-slate-300 mb-4">${item.keterangan}</p>
-                    <div class="flex items-end justify-between text-xs mb-1.5">
-                        <span class="font-bold text-white text-sm tabular-nums">${formatRupiah(item.terkumpul)}</span>
-                        <span class="text-slate-400 tabular-nums">Target ${formatRupiah(item.target)}</span>
-                    </div>
-                    <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-brand-500 to-brand-400 rounded-full transition-all duration-700" style="width: ${pct}%"></div>
-                    </div>
-                    <div class="flex items-center justify-between mt-2 text-[11px]">
-                        <span class="text-brand-400 font-semibold">${pct}% tercapai</span>
-                        <span class="text-slate-400">Update: ${item.update}</span>
-                    </div>
-                `;
-                content.style.opacity = '1';
-            }, 150);
-            document.getElementById('home-infaq-dots').innerHTML = list.map((_, i) => `
-                <button onclick="event.stopPropagation(); infaqSlideIdx=${i}; renderInfaqSlide();" class="h-1.5 rounded-full transition-all ${i === infaqSlideIdx ? 'w-5 bg-brand-400' : 'w-1.5 bg-white/30'}"></button>
-            `).join('');
-        }
-        function nextInfaqSlide() { infaqSlideIdx = (infaqSlideIdx + 1) % SITE_CONFIG.program_donasi.length; renderInfaqSlide(); }
-        function prevInfaqSlide() { infaqSlideIdx = (infaqSlideIdx - 1 + SITE_CONFIG.program_donasi.length) % SITE_CONFIG.program_donasi.length; renderInfaqSlide(); }
-
-        function renderDonasiFull() {
-            document.getElementById('donasi-grid').innerHTML = SITE_CONFIG.program_donasi.map(item => {
-                const pct = item.target > 0 ? Math.min(100, Math.round((item.terkumpul / item.target) * 100)) : 0;
-                return `
-                    <article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 flex flex-col justify-between hover:border-brand-500/40 hover:shadow-md transition-all">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400">#${item.kategori}</span>
-                                <span class="text-[11px] text-slate-400">Update: ${item.update}</span>
-                            </div>
-                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">${item.judul}</h3>
-                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5">${item.keterangan}</p>
-                        </div>
-                        <div>
-                            <div class="flex items-end justify-between text-xs mb-2">
-                                <span class="font-bold text-slate-900 dark:text-white tabular-nums">${formatRupiah(item.terkumpul)}</span>
-                                <span class="text-slate-400 tabular-nums">dari ${formatRupiah(item.target)}</span>
-                            </div>
-                            <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                                <div class="h-full bg-gradient-to-r from-brand-500 to-brand-400 rounded-full" style="width: ${pct}%"></div>
-                            </div>
-                            <p class="text-xs font-semibold text-brand-600 dark:text-brand-400 mt-2">${pct}% tercapai</p>
-                        </div>
-                    </article>
-                `;
-            }).join('');
-        }
-
-        // Dokumentasi
-        function dokPreviewCardHtml(item) {
-            return `
-                <article class="bg-surface dark:bg-slate-800/80 rounded-2xl border border-slate-200/70 dark:border-slate-700 overflow-hidden">
-                    <div class="aspect-video bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                        <img src="${item.gambar}" alt="${item.judul}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-3.5">
-                        <span class="text-[11px] font-semibold text-brand-600 dark:text-brand-400">${item.tanggal}</span>
-                        <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-0.5 line-clamp-1">${item.judul}</h3>
-                    </div>
-                </article>
-            `;
-        }
-        function dokFullCardHtml(item, idx) {
-            return `
-                <article onclick="openFotoModal(${idx})" class="cursor-pointer group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 overflow-hidden hover:border-brand-500/40 hover:shadow-md transition-all">
-                    <div class="aspect-video bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                        <img src="${item.gambar}" alt="${item.judul}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-4">
-                        <span class="text-[11px] font-semibold text-brand-600 dark:text-brand-400">${item.tanggal}</span>
-                        <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-0.5 line-clamp-1">${item.judul}</h3>
-                    </div>
-                </article>
-            `;
-        }
-        function renderDokumentasi() {
-            document.getElementById('home-dok-grid').innerHTML = SITE_CONFIG.dokumentasi.slice(0, 3).map(dokPreviewCardHtml).join('');
-            document.getElementById('dokumentasi-grid').innerHTML = SITE_CONFIG.dokumentasi.map(dokFullCardHtml).join('');
-        }
-
-        // Modals + Simpan ke Google Calendar
-        let activeKajianItem = null;
-        function showModal(id) {
-            const m = document.getElementById(id);
-            m.classList.remove('hidden'); m.classList.add('flex');
-            requestAnimationFrame(() => m.classList.add('is-open'));
-            document.body.style.overflow = 'hidden';
-        }
-        function hideModal(id) {
-            const m = document.getElementById(id);
-            m.classList.remove('is-open');
-            setTimeout(() => { m.classList.add('hidden'); m.classList.remove('flex'); document.body.style.overflow = ''; }, 200);
-        }
-        function openKajianModal(id) {
-            const item = SITE_CONFIG.daftar_kajian.find(k => k.id === id);
-            if (!item) return;
-            activeKajianItem = item;
-            document.getElementById('modal-badge').textContent = `#${item.kategori}`;
-            document.getElementById('modal-title').textContent = item.judul;
-            document.getElementById('modal-speaker').textContent = item.pemateri;
-            document.getElementById('modal-time').textContent = `🕒 ${item.waktu}`;
-            document.getElementById('modal-location').textContent = `📍 ${item.lokasi}`;
-            document.getElementById('modal-desc').textContent = item.deskripsi;
-            showModal('kajian-modal');
-        }
-        function addKajianToCalendar() {
-            if (!activeKajianItem) return;
-            const item = activeKajianItem;
-            const title = encodeURIComponent(`${item.judul} — ${item.pemateri}`);
-            const details = encodeURIComponent(`${item.deskripsi}\n\nJadwal: ${item.waktu}`);
-            const location = encodeURIComponent(item.lokasi || SITE_CONFIG.nama_masjid);
-            const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&details=${details}&location=${location}`;
-            window.open(url, '_blank', 'noopener,noreferrer');
-        }
-        function openQrisModal() { showModal('qris-modal'); }
-        function openFotoModal(idx) {
-            const item = SITE_CONFIG.dokumentasi[idx];
-            if (!item) return;
-            document.getElementById('foto-modal-img').src = item.gambar;
-            document.getElementById('foto-modal-date').textContent = item.tanggal;
-            document.getElementById('foto-modal-title').textContent = item.judul;
-            document.getElementById('foto-modal-desc').textContent = item.keterangan;
-            showModal('foto-modal');
-        }
-        ['kajian-modal', 'qris-modal', 'foto-modal'].forEach(id => {
-            document.getElementById(id).addEventListener('click', (e) => { if (e.target.id === id) hideModal(id); });
-        });
-
-        // Mobile Menu
-        const mobileMenu = document.getElementById('mobile-menu');
-        const menuOpen = document.getElementById('menu-icon-open');
-        const menuClose = document.getElementById('menu-icon-close');
-        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-            const isHidden = mobileMenu.classList.contains('hidden');
-            mobileMenu.classList.toggle('hidden');
-            menuOpen.classList.toggle('hidden', isHidden);
-            menuClose.classList.toggle('hidden', !isHidden);
-        });
-        function closeMobileMenu() {
-            mobileMenu.classList.add('hidden');
-            menuOpen.classList.remove('hidden');
-            menuClose.classList.add('hidden');
-        }
-
-        // Copy Rekening
-        let toastTimer;
-        function copyRekening() {
-            navigator.clipboard.writeText(SITE_CONFIG.rekening_infaq.nomor_rekening).catch(() => {
-                const t = document.createElement('textarea');
-                t.value = SITE_CONFIG.rekening_infaq.nomor_rekening;
-                document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t);
-            });
-            const toast = document.getElementById('toast');
-            toast.classList.remove('opacity-0', 'translate-y-4');
-            toast.classList.add('opacity-100', 'translate-y-0');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.remove('opacity-100', 'translate-y-0');
-                toast.classList.add('opacity-0', 'translate-y-4');
-            }, 2200);
-        }
-
-        // Init
-        initHeroSky();
-        applyConfig();
-        updateClockAndPrayers();
-        renderHaditsSlide();
-        renderKajian('Semua');
-        renderInfaqSlide();
-        renderDonasiFull();
-        renderDokumentasi();
-        switchPage('beranda');
-        setInterval(updateClockAndPrayers, 1000);
-        setInterval(() => {
-            haditsIdx = (haditsIdx + 1) % SITE_CONFIG.daftar_hadits.length;
-            renderHaditsSlide();
-        }, (SITE_CONFIG.hadits_durasi || 6) * 1000);
-        infaqTimer = setInterval(nextInfaqSlide, 5500);
-        document.getElementById('home-infaq-slider').addEventListener('mouseenter', () => clearInterval(infaqTimer));
-        document.getElementById('home-infaq-slider').addEventListener('mouseleave', () => infaqTimer = setInterval(nextInfaqSlide, 5500));
-    </script>
-</body>
-</html>
+                { nama: "Ashar", jam: "1
